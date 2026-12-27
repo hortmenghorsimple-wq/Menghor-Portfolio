@@ -1,0 +1,58 @@
+<section id="experience" class="section experience" aria-labelledby="experience-title">
+  <div class="experience__ambient" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading
+      headingId="experience-title"
+      eyebrow="Experience & journey"
+      title="A timeline of"
+      accent="growth."
+      description="A candid look at the milestones shaping my path so far — the foundations I built, the projects I shipped, and the next chapter I'm working toward."
+    />
+
+    <div class="timeline" appReveal>
+      @for (entry of entries; track entry.id; let i = $index) {
+        <article
+          [class]="
+            'timeline__item ' +
+            (i % 2 === 0 ? 'timeline__item--left ' : 'timeline__item--right ') +
+            'accent-' +
+            entry.accent
+          "
+          [appReveal]="i * 65"
+          [revealFrom]="i % 2 === 0 ? 'left' : 'right'"
+        >
+          <div class="timeline__marker" aria-hidden="true">
+            <app-icon [name]="entry.icon" [size]="19" />
+          </div>
+
+          <div class="timeline__card">
+            <header class="timeline__meta">
+              <span class="timeline__period">{{ entry.period }}</span>
+              <span class="timeline__type">
+                <span class="timeline__type-dot" aria-hidden="true"></span>
+                {{ entry.type }}
+              </span>
+            </header>
+
+            <h3>{{ entry.title }}</h3>
+            <p>{{ entry.description }}</p>
+
+            <ul class="timeline__highlights">
+              @for (highlight of entry.highlights; track highlight) {
+                <li>
+                  <span class="timeline__check" aria-hidden="true">
+                    <app-icon name="check" [size]="11" />
+                  </span>
+                  {{ highlight }}
+                </li>
+              }
+            </ul>
+
+            <span class="timeline__index" aria-hidden="true">{{ entry.step }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

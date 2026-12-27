@@ -1,0 +1,239 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lbTitle lbDesc">
+  <title id="lbTitle">Library Management System dashboard preview</title>
+  <desc id="lbDesc">A navy and blue library dashboard with catalog statistics, book cards, lending activity, and recent returns.</desc>
+  <defs>
+    <linearGradient id="lbBg" x1="120" y1="18" x2="1104" y2="734" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1730"/>
+      <stop offset="0.55" stop-color="#080F20"/>
+      <stop offset="1" stop-color="#101638"/>
+    </linearGradient>
+    <radialGradient id="lbGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 258) rotate(142) scale(390 310)">
+      <stop stop-color="#5B9DFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5B9DFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lbBrand" x1="22" y1="82" x2="56" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5CA8FF"/>
+      <stop offset="1" stop-color="#5260E8"/>
+    </linearGradient>
+    <linearGradient id="lbBook1" x1="256" y1="368" x2="342" y2="508" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5697FF"/>
+      <stop offset="1" stop-color="#4A3FC6"/>
+    </linearGradient>
+    <linearGradient id="lbBook2" x1="572" y1="368" x2="658" y2="508" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A174FF"/>
+      <stop offset="1" stop-color="#D85DA8"/>
+    </linearGradient>
+    <linearGradient id="lbBook3" x1="256" y1="552" x2="342" y2="692" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#31C8D6"/>
+      <stop offset="1" stop-color="#245AC1"/>
+    </linearGradient>
+    <linearGradient id="lbBook4" x1="572" y1="552" x2="658" y2="692" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3A15D"/>
+      <stop offset="1" stop-color="#C65290"/>
+    </linearGradient>
+    <filter id="lbShadow" x="206" y="140" width="990" height="610" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#02050F" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#lbBg)"/>
+  <rect width="1200" height="750" fill="url(#lbGlow)"/>
+
+  <!-- Browser bar -->
+  <rect width="1200" height="54" fill="#0A1428"/>
+  <circle cx="28" cy="27" r="5" fill="#FF7088"/>
+  <circle cx="47" cy="27" r="5" fill="#F4C45F"/>
+  <circle cx="66" cy="27" r="5" fill="#5FE0A7"/>
+  <rect x="92" y="14" width="304" height="26" rx="13" fill="#111C36"/>
+  <circle cx="108" cy="27" r="4" stroke="#819BC6" stroke-width="1.5"/>
+  <text x="122" y="31" fill="#91A8CF" font-family="Consolas, monospace" font-size="11">libris.app/catalog</text>
+  <rect x="1058" y="16" width="108" height="22" rx="11" fill="#111C36"/>
+  <circle cx="1073" cy="27" r="4" fill="#5FE0A7"/>
+  <text x="1084" y="31" fill="#A9BDDC" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">Open today</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="54" width="188" height="696" fill="#081121"/>
+  <path d="M188 54V750" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <rect x="20" y="82" width="34" height="34" rx="11" fill="url(#lbBrand)"/>
+  <path d="M29 93h7v13h-7zM36 91h7v15h-7z" stroke="#F1F7FF" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="66" y="98" fill="#F3F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">libris</text>
+  <text x="66" y="113" fill="#5D78A2" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1">LIBRARY SUITE</text>
+
+  <text x="22" y="151" fill="#4D688F" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1.3">LIBRARY</text>
+  <rect x="12" y="164" width="164" height="38" rx="11" fill="#5B9DFF" fill-opacity="0.16" stroke="#67A5FF" stroke-opacity="0.34"/>
+  <rect x="26" y="177" width="6" height="6" rx="1.5" fill="#8AB9FF"/>
+  <rect x="35" y="177" width="6" height="6" rx="1.5" fill="#8AB9FF"/>
+  <rect x="26" y="186" width="6" height="6" rx="1.5" fill="#8AB9FF"/>
+  <rect x="35" y="186" width="6" height="6" rx="1.5" fill="#8AB9FF"/>
+  <text x="52" y="187" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Overview</text>
+
+  <g fill="#6C86AE" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+    <path d="M27 220h14v15H27zM30 218v19M38 218v19" stroke="#6C86AE" stroke-width="1.7" stroke-linejoin="round"/><text x="52" y="233">Catalog</text>
+    <path d="M27 287h6v6h-6zM36 287h6v6h-6zM27 296h6v6h-6zM36 296h6v6h-6z" stroke="#6C86AE" stroke-width="1.6"/><text x="52" y="298">Members</text>
+    <path d="M28 350h12v12H28zM31 347v5M37 347v5M28 357h12" stroke="#6C86AE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="360">Lending</text>
+    <path d="M27 419h6M27 425h12M27 431h9" stroke="#6C86AE" stroke-width="2" stroke-linecap="round"/><text x="52" y="428">Reports</text>
+    <circle cx="34" cy="484" r="6" stroke="#6C86AE" stroke-width="1.8"/><circle cx="34" cy="484" r="2" fill="#6C86AE"/><text x="52" y="488">Settings</text>
+  </g>
+
+  <rect x="16" y="592" width="156" height="112" rx="17" fill="#102344" stroke="#6BA8FF" stroke-opacity="0.26"/>
+  <circle cx="42" cy="620" r="12" fill="#5B9DFF" fill-opacity="0.2"/>
+  <path d="M36 621c2-6 10-8 14-4-1 6-7 10-12 8M36 627l5-5" stroke="#9BC4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="652" fill="#EAF4FF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Reading challenge</text>
+  <text x="30" y="668" fill="#88A4C8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">1,286 members joined</text>
+  <rect x="30" y="680" width="108" height="15" rx="7.5" fill="#2D6FC9"/>
+  <text x="84" y="691" text-anchor="middle" fill="#F4F9FF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">Explore program</text>
+
+  <!-- Header -->
+  <text x="220" y="103" fill="#F4F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.7">Library overview</text>
+  <text x="220" y="126" fill="#7F97BC" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Good morning, Maya. Here is what is happening across the library.</text>
+  <rect x="760" y="84" width="250" height="36" rx="18" fill="#0E1A32" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle cx="779" cy="102" r="5" stroke="#7F98C2" stroke-width="1.6"/>
+  <path d="M783 106l4 4" stroke="#7F98C2" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="795" y="106" fill="#738BB3" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Search books, authors, ISBN...</text>
+  <rect x="1024" y="84" width="146" height="36" rx="18" fill="#2F72D8"/>
+  <path d="M1044 102h12M1050 96v12" stroke="#F4F9FF" stroke-width="2" stroke-linecap="round"/>
+  <text x="1064" y="106" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">Add new book</text>
+
+  <!-- KPIs -->
+  <g filter="url(#lbShadow)">
+    <rect x="220" y="156" width="226" height="102" rx="17" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="240" y="183" fill="#7E98BF" font-family="Segoe UI, Arial, sans-serif" font-size="11">Total books</text>
+    <text x="240" y="219" fill="#F4F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">12,480</text>
+    <text x="240" y="240" fill="#69E0B0" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">+124 this month</text>
+    <circle cx="404" cy="206" r="19" fill="#5B9DFF" fill-opacity="0.1"/>
+    <path d="M397 198h14v16h-14zM400 195v19M408 195v19" stroke="#84B4FF" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <rect x="460" y="156" width="226" height="102" rx="17" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="480" y="183" fill="#7E98BF" font-family="Segoe UI, Arial, sans-serif" font-size="11">Active members</text>
+    <text x="480" y="219" fill="#F4F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">1,286</text>
+    <text x="480" y="240" fill="#69E0B0" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">+38 this month</text>
+    <circle cx="644" cy="206" r="19" fill="#4DDCF6" fill-opacity="0.1"/>
+    <circle cx="644" cy="201" r="5" stroke="#7DE4F8" stroke-width="1.8"/><path d="M634 216c3-7 17-7 20 0" stroke="#7DE4F8" stroke-width="1.8" stroke-linecap="round"/>
+
+    <rect x="700" y="156" width="226" height="102" rx="17" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="720" y="183" fill="#7E98BF" font-family="Segoe UI, Arial, sans-serif" font-size="11">Books on loan</text>
+    <text x="720" y="219" fill="#F4F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">342</text>
+    <text x="720" y="240" fill="#A9C0DF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">48 due this week</text>
+    <circle cx="884" cy="206" r="19" fill="#9B7DFF" fill-opacity="0.1"/>
+    <path d="M878 199h11v13h-11zM881 196v6M886 196v6" stroke="#B6A2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="936" y="156" width="234" height="102" rx="17" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="956" y="183" fill="#7E98BF" font-family="Segoe UI, Arial, sans-serif" font-size="11">Overdue returns</text>
+    <text x="956" y="219" fill="#F4F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">18</text>
+    <text x="956" y="240" fill="#F4BF7D" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">6 reminders sent</text>
+    <circle cx="1120" cy="206" r="19" fill="#F3B86A" fill-opacity="0.1"/>
+    <circle cx="1120" cy="206" r="8" stroke="#F6C685" stroke-width="1.8"/><path d="M1120 201v5l3 2" stroke="#F6C685" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Book catalog -->
+  <rect x="220" y="276" width="650" height="452" rx="18" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="242" y="307" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Popular books</text>
+  <text x="848" y="307" text-anchor="end" fill="#74AAFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">View full catalog →</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">
+    <rect x="242" y="322" width="44" height="23" rx="11.5" fill="#5B9DFF" fill-opacity="0.22" stroke="#6CA8FF" stroke-opacity="0.4"/><text x="264" y="337" text-anchor="middle" fill="#D6E8FF">All</text>
+    <rect x="294" y="322" width="60" height="23" rx="11.5" fill="#FFFFFF" fill-opacity="0.035"/><text x="324" y="337" text-anchor="middle" fill="#8FA7CA">Fiction</text>
+    <rect x="362" y="322" width="58" height="23" rx="11.5" fill="#FFFFFF" fill-opacity="0.035"/><text x="391" y="337" text-anchor="middle" fill="#8FA7CA">Tech</text>
+    <rect x="428" y="322" width="72" height="23" rx="11.5" fill="#FFFFFF" fill-opacity="0.035"/><text x="464" y="337" text-anchor="middle" fill="#8FA7CA">Business</text>
+  </g>
+
+  <!-- Book 1 -->
+  <rect x="242" y="358" width="302" height="166" rx="15" fill="#FFFFFF" fill-opacity="0.032" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <rect x="256" y="370" width="86" height="142" rx="10" fill="url(#lbBook1)"/>
+  <path d="M270 388h30M270 396h48M270 404h38" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M268 488l14-22 14 12 18-28 18 38" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="357" y="393" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">The Art of Clean Code</text>
+  <text x="357" y="411" fill="#839BC0" font-family="Segoe UI, Arial, sans-serif" font-size="10">Robert C. Martin</text>
+  <rect x="357" y="424" width="62" height="20" rx="10" fill="#5FE0A7" fill-opacity="0.12"/>
+  <text x="388" y="438" text-anchor="middle" fill="#69E4B4" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">Available</text>
+  <text x="357" y="467" fill="#7991B5" font-family="Segoe UI, Arial, sans-serif" font-size="9">4 of 6 copies on shelf</text>
+  <rect x="357" y="477" width="164" height="6" rx="3" fill="#1A2A48"/><rect x="357" y="477" width="109" height="6" rx="3" fill="#5B9DFF"/>
+  <text x="357" y="503" fill="#627B9F" font-family="Consolas, monospace" font-size="8">TECH · 320 PAGES</text>
+
+  <!-- Book 2 -->
+  <rect x="556" y="358" width="292" height="166" rx="15" fill="#FFFFFF" fill-opacity="0.032" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <rect x="570" y="370" width="86" height="142" rx="10" fill="url(#lbBook2)"/>
+  <circle cx="613" cy="418" r="21" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3"/>
+  <path d="M600 418h26M613 405v26" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <path d="M584 482h56M584 492h38" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  <text x="671" y="391" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Designing Data-Intensive</text>
+  <text x="671" y="407" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Applications</text>
+  <text x="671" y="425" fill="#839BC0" font-family="Segoe UI, Arial, sans-serif" font-size="10">Martin Kleppmann</text>
+  <rect x="671" y="438" width="84" height="20" rx="10" fill="#F4BF74" fill-opacity="0.13"/>
+  <text x="713" y="452" text-anchor="middle" fill="#F4C98B" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">2 copies left</text>
+  <text x="671" y="480" fill="#7991B5" font-family="Segoe UI, Arial, sans-serif" font-size="9">2 of 5 copies on shelf</text>
+  <rect x="671" y="490" width="156" height="6" rx="3" fill="#1A2A48"/><rect x="671" y="490" width="62" height="6" rx="3" fill="#B07BFF"/>
+
+  <!-- Book 3 -->
+  <rect x="242" y="540" width="302" height="166" rx="15" fill="#FFFFFF" fill-opacity="0.032" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <rect x="256" y="552" width="86" height="142" rx="10" fill="url(#lbBook3)"/>
+  <circle cx="299" cy="594" r="19" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3"/>
+  <path d="M290 594c4-8 14-8 18 0M290 601h18" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+  <path d="M270 666h56M270 676h34" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  <text x="357" y="575" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Atomic Habits</text>
+  <text x="357" y="593" fill="#839BC0" font-family="Segoe UI, Arial, sans-serif" font-size="10">James Clear</text>
+  <rect x="357" y="606" width="62" height="20" rx="10" fill="#5FE0A7" fill-opacity="0.12"/>
+  <text x="388" y="620" text-anchor="middle" fill="#69E4B4" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">Available</text>
+  <text x="357" y="649" fill="#7991B5" font-family="Segoe UI, Arial, sans-serif" font-size="9">5 of 8 copies on shelf</text>
+  <rect x="357" y="659" width="164" height="6" rx="3" fill="#1A2A48"/><rect x="357" y="659" width="128" height="6" rx="3" fill="#4DDCF6"/>
+  <text x="357" y="685" fill="#627B9F" font-family="Consolas, monospace" font-size="8">SELF-DEVELOPMENT · 288 PAGES</text>
+
+  <!-- Book 4 -->
+  <rect x="556" y="540" width="292" height="166" rx="15" fill="#FFFFFF" fill-opacity="0.032" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <rect x="570" y="552" width="86" height="142" rx="10" fill="url(#lbBook4)"/>
+  <path d="M586 580h34M586 589h54" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M598 656l16-24 16 17 16-27" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="671" y="573" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">The Pragmatic Programmer</text>
+  <text x="671" y="591" fill="#839BC0" font-family="Segoe UI, Arial, sans-serif" font-size="10">Hunt &amp; Thomas</text>
+  <rect x="671" y="604" width="62" height="20" rx="10" fill="#5FE0A7" fill-opacity="0.12"/>
+  <text x="702" y="618" text-anchor="middle" fill="#69E4B4" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">Available</text>
+  <text x="671" y="647" fill="#7991B5" font-family="Segoe UI, Arial, sans-serif" font-size="9">3 of 4 copies on shelf</text>
+  <rect x="671" y="657" width="156" height="6" rx="3" fill="#1A2A48"/><rect x="671" y="657" width="112" height="6" rx="3" fill="#F3A862"/>
+
+  <!-- Lending activity -->
+  <rect x="890" y="276" width="280" height="214" rx="18" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="912" y="307" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Lending activity</text>
+  <text x="912" y="324" fill="#718BAF" font-family="Segoe UI, Arial, sans-serif" font-size="10">Loans across the last 30 days</text>
+  <circle cx="968" cy="400" r="43" stroke="#1A2A48" stroke-width="15"/>
+  <circle cx="968" cy="400" r="43" stroke="#5B9DFF" stroke-width="15" stroke-dasharray="122 148" stroke-linecap="round" transform="rotate(-90 968 400)"/>
+  <circle cx="968" cy="400" r="43" stroke="#4DDCF6" stroke-width="15" stroke-dasharray="86 184" stroke-linecap="round" transform="rotate(78 968 400)"/>
+  <circle cx="968" cy="400" r="43" stroke="#F3B86A" stroke-width="15" stroke-dasharray="17 253" stroke-linecap="round" transform="rotate(184 968 400)"/>
+  <text x="968" y="398" text-anchor="middle" fill="#F4F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">658</text>
+  <text x="968" y="412" text-anchor="middle" fill="#758FB5" font-family="Segoe UI, Arial, sans-serif" font-size="8.5">total loans</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <circle cx="1042" cy="368" r="4" fill="#5B9DFF"/><text x="1054" y="372" fill="#C7D8F2" font-size="10.5" font-weight="600">Borrowed</text><text x="1154" y="372" text-anchor="end" fill="#F2F8FF" font-size="10.5" font-weight="700">342</text>
+    <circle cx="1042" cy="396" r="4" fill="#4DDCF6"/><text x="1054" y="400" fill="#C7D8F2" font-size="10.5" font-weight="600">Returned</text><text x="1154" y="400" text-anchor="end" fill="#F2F8FF" font-size="10.5" font-weight="700">298</text>
+    <circle cx="1042" cy="424" r="4" fill="#F3B86A"/><text x="1054" y="428" fill="#C7D8F2" font-size="10.5" font-weight="600">Overdue</text><text x="1154" y="428" text-anchor="end" fill="#F2F8FF" font-size="10.5" font-weight="700">18</text>
+  </g>
+  <path d="M912 458H1148" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <text x="912" y="475" fill="#69E0B0" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">↑ 14% more loans than last month</text>
+
+  <!-- Recent activity -->
+  <rect x="890" y="506" width="280" height="222" rx="18" fill="#0D1830" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="912" y="537" fill="#F2F8FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Recent activity</text>
+  <text x="1148" y="537" text-anchor="end" fill="#74AAFF" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">View all</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <circle cx="924" cy="568" r="14" fill="#5B9DFF" fill-opacity="0.14"/>
+    <path d="M918 570l6 5 7-8" stroke="#82B5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="948" y="565" fill="#DDE9FA" font-size="10.5" font-weight="600">Clean Code returned</text>
+    <text x="948" y="579" fill="#728DB3" font-size="9">Maya Chen · 2 min ago</text>
+    <path d="M912 593H1148" stroke="#FFFFFF" stroke-opacity="0.055"/>
+
+    <circle cx="924" cy="612" r="14" fill="#9B7DFF" fill-opacity="0.14"/>
+    <path d="M918 615h12M930 615l-4-4M930 615l-4 4" stroke="#B9A5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="948" y="609" fill="#DDE9FA" font-size="10.5" font-weight="600">Atomic Habits borrowed</text>
+    <text x="948" y="623" fill="#728DB3" font-size="9">Daniel Kim · 18 min ago</text>
+    <path d="M912 637H1148" stroke="#FFFFFF" stroke-opacity="0.055"/>
+
+    <circle cx="924" cy="656" r="14" fill="#4DDCF6" fill-opacity="0.12"/>
+    <path d="M918 658c3-6 12-6 12 0M924 651a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" stroke="#7EE4F8" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="948" y="653" fill="#DDE9FA" font-size="10.5" font-weight="600">New member registered</text>
+    <text x="948" y="667" fill="#728DB3" font-size="9">Sofia Ortiz · 42 min ago</text>
+    <path d="M912 681H1148" stroke="#FFFFFF" stroke-opacity="0.055"/>
+
+    <circle cx="924" cy="700" r="14" fill="#F3B86A" fill-opacity="0.12"/>
+    <path d="M924 694v7l4 3" stroke="#F6C685" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="948" y="697" fill="#DDE9FA" font-size="10.5" font-weight="600">Overdue reminder sent</text>
+    <text x="948" y="711" fill="#728DB3" font-size="9">Liam Patel · 1 hr ago</text>
+  </g>
+</svg>

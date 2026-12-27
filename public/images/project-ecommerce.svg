@@ -1,0 +1,237 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ecTitle ecDesc">
+  <title id="ecTitle">E-commerce Management System dashboard preview</title>
+  <desc id="ecDesc">A dark commerce dashboard with revenue metrics, a growth chart, category breakdown, and recent orders.</desc>
+  <defs>
+    <linearGradient id="ecBg" x1="180" y1="40" x2="1080" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10152A"/>
+      <stop offset="0.55" stop-color="#0A0D1A"/>
+      <stop offset="1" stop-color="#120F26"/>
+    </linearGradient>
+    <radialGradient id="ecGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 260) rotate(140) scale(400 320)">
+      <stop stop-color="#8B6CFF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#8B6CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ecArea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9A7BFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#9A7BFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ecLine" x1="284" y1="340" x2="786" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4D8DFF"/>
+      <stop offset="0.5" stop-color="#9C7CFF"/>
+      <stop offset="1" stop-color="#F08CE3"/>
+    </linearGradient>
+    <linearGradient id="ecBrand" x1="24" y1="82" x2="56" y2="114" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9C7CFF"/>
+      <stop offset="1" stop-color="#5E4BE0"/>
+    </linearGradient>
+    <linearGradient id="ecUpgrade" x1="16" y1="588" x2="178" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B2A87"/>
+      <stop offset="1" stop-color="#1B1B4A"/>
+    </linearGradient>
+    <filter id="ecShadow" x="210" y="140" width="990" height="610" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#02040D" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#ecBg)"/>
+  <rect width="1200" height="750" fill="url(#ecGlow)"/>
+
+  <!-- Browser bar -->
+  <rect width="1200" height="54" fill="#0C1020"/>
+  <circle cx="28" cy="27" r="5" fill="#FF7088"/>
+  <circle cx="47" cy="27" r="5" fill="#F4C45F"/>
+  <circle cx="66" cy="27" r="5" fill="#5FE0A7"/>
+  <rect x="92" y="14" width="328" height="26" rx="13" fill="#131A2F"/>
+  <circle cx="108" cy="27" r="4" stroke="#7F92BE" stroke-width="1.5"/>
+  <text x="122" y="31" fill="#8D9EC5" font-family="Consolas, monospace" font-size="11">storeflow.admin/dashboard</text>
+  <rect x="1058" y="16" width="106" height="22" rx="11" fill="#131A2F"/>
+  <circle cx="1073" cy="27" r="4" fill="#5FE0A7"/>
+  <text x="1084" y="31" fill="#A8B7D9" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">Live store</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="54" width="194" height="696" fill="#0A0E1C"/>
+  <path d="M194 54V750" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <rect x="22" y="82" width="34" height="34" rx="11" fill="url(#ecBrand)"/>
+  <path d="M31 98h16M31 104h10M31 110h13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="68" y="98" fill="#F4F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">storeflow</text>
+  <text x="68" y="113" fill="#697A9F" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1">COMMERCE SUITE</text>
+
+  <text x="24" y="152" fill="#5C6B8E" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1.3">WORKSPACE</text>
+  <rect x="12" y="164" width="170" height="38" rx="11" fill="#8B6CFF" fill-opacity="0.18" stroke="#9B80FF" stroke-opacity="0.34"/>
+  <rect x="26" y="177" width="6" height="6" rx="1.5" fill="#B39CFF"/>
+  <rect x="35" y="177" width="6" height="6" rx="1.5" fill="#B39CFF"/>
+  <rect x="26" y="186" width="6" height="6" rx="1.5" fill="#B39CFF"/>
+  <rect x="35" y="186" width="6" height="6" rx="1.5" fill="#B39CFF"/>
+  <text x="52" y="187" fill="#F4F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Dashboard</text>
+
+  <g fill="#7182A8">
+    <path d="M28 226h12M28 232h12M28 238h7" stroke="#7182A8" stroke-width="2" stroke-linecap="round"/>
+    <text x="52" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="12">Orders</text>
+    <rect x="27" y="266" width="14" height="14" rx="3" stroke="#7182A8" stroke-width="1.8"/>
+    <path d="M30 274l3 3 5-6" stroke="#7182A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="12">Products</text>
+    <circle cx="34" cy="317" r="6.5" stroke="#7182A8" stroke-width="1.8"/>
+    <path d="M26 331c2-4 14-4 16 0" stroke="#7182A8" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="52" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="12">Customers</text>
+    <path d="M27 369v-9M33 369v-14M39 369v-6" stroke="#7182A8" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="52" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="12">Analytics</text>
+    <path d="M27 410l6 6-6 6M35 422h8" stroke="#7182A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="12">Discounts</text>
+    <circle cx="34" cy="457" r="6" stroke="#7182A8" stroke-width="1.8"/>
+    <circle cx="34" cy="457" r="2" fill="#7182A8"/>
+    <text x="52" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="12">Settings</text>
+  </g>
+
+  <rect x="16" y="586" width="162" height="114" rx="17" fill="url(#ecUpgrade)" stroke="#A58AFF" stroke-opacity="0.28"/>
+  <circle cx="42" cy="614" r="11" fill="#A78BFF" fill-opacity="0.24"/>
+  <path d="M42 607l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2 2.2-5Z" fill="#D8CAFF"/>
+  <text x="30" y="648" fill="#F1EEFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Unlock Pro insights</text>
+  <text x="30" y="664" fill="#A9A2D8" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">Forecasts, automation and more.</text>
+  <rect x="30" y="675" width="88" height="15" rx="7.5" fill="#8B6CFF"/>
+  <text x="74" y="686" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">Upgrade plan</text>
+
+  <!-- Content -->
+  <g filter="url(#ecShadow)">
+    <!-- KPIs -->
+    <rect x="230" y="156" width="220" height="108" rx="17" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="250" y="183" fill="#8998BC" font-family="Segoe UI, Arial, sans-serif" font-size="11">Total revenue</text>
+    <text x="250" y="222" fill="#F5F7FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">$48,290</text>
+    <rect x="250" y="234" width="62" height="18" rx="9" fill="#5FE0A7" fill-opacity="0.13"/>
+    <text x="281" y="247" text-anchor="middle" fill="#69E4B0" font-family="Consolas, monospace" font-size="9.5" font-weight="700">+12.8%</text>
+    <path d="M354 238l12-10 10 5 15-17 12 8 16-19" stroke="#A78BFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="419" cy="205" r="3.5" fill="#C4B1FF"/>
+
+    <rect x="464" y="156" width="220" height="108" rx="17" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="484" y="183" fill="#8998BC" font-family="Segoe UI, Arial, sans-serif" font-size="11">Total orders</text>
+    <text x="484" y="222" fill="#F5F7FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">1,284</text>
+    <rect x="484" y="234" width="54" height="18" rx="9" fill="#5FE0A7" fill-opacity="0.13"/>
+    <text x="511" y="247" text-anchor="middle" fill="#69E4B0" font-family="Consolas, monospace" font-size="9.5" font-weight="700">+8.4%</text>
+    <path d="M586 232l13-6 10 4 12-12 12 6 17-15" stroke="#4FDDF7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="650" cy="209" r="3.5" fill="#7BE7FA"/>
+
+    <rect x="698" y="156" width="220" height="108" rx="17" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="718" y="183" fill="#8998BC" font-family="Segoe UI, Arial, sans-serif" font-size="11">Customers</text>
+    <text x="718" y="222" fill="#F5F7FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">8,642</text>
+    <rect x="718" y="234" width="54" height="18" rx="9" fill="#5FE0A7" fill-opacity="0.13"/>
+    <text x="745" y="247" text-anchor="middle" fill="#69E4B0" font-family="Consolas, monospace" font-size="9.5" font-weight="700">+5.2%</text>
+    <path d="M822 232l11-8 12 5 11-11 13 3 16-11" stroke="#6EA7FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="885" cy="210" r="3.5" fill="#93C2FF"/>
+
+    <rect x="932" y="156" width="232" height="108" rx="17" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="952" y="183" fill="#8998BC" font-family="Segoe UI, Arial, sans-serif" font-size="11">Conversion rate</text>
+    <text x="952" y="222" fill="#F5F7FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">4.82%</text>
+    <rect x="952" y="234" width="54" height="18" rx="9" fill="#5FE0A7" fill-opacity="0.13"/>
+    <text x="979" y="247" text-anchor="middle" fill="#69E4B0" font-family="Consolas, monospace" font-size="9.5" font-weight="700">+0.6%</text>
+    <circle cx="1106" cy="222" r="24" stroke="#253154" stroke-width="6"/>
+    <circle cx="1106" cy="222" r="24" stroke="#A88AFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="92 151" transform="rotate(-90 1106 222)"/>
+  </g>
+
+  <!-- Header -->
+  <text x="230" y="103" fill="#F5F7FF" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.7">Overview</text>
+  <text x="230" y="126" fill="#8291B4" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Welcome back, Hort. Here is what is happening in your store today.</text>
+  <rect x="760" y="84" width="228" height="36" rx="18" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle cx="779" cy="102" r="5" stroke="#7D8EB5" stroke-width="1.6"/>
+  <path d="M783 106l4 4" stroke="#7D8EB5" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="795" y="106" fill="#6F80A6" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Search orders, products...</text>
+  <rect x="1000" y="84" width="36" height="36" rx="12" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <path d="M1013 106c2-2 8-2 10 0M1018 94c-3 0-5 2-5 5v4l-2 3h14l-2-3v-4c0-3-2-5-5-5Z" stroke="#9AABD0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1046" y="84" width="118" height="36" rx="18" fill="#11182C" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="1063" y="106" fill="#B3C0DD" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">Last 30 days</text>
+  <path d="M1142 99l4 4 4-4" stroke="#8FA0C5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Revenue chart card -->
+  <rect x="230" y="284" width="592" height="256" rx="18" fill="#101628" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="252" y="315" fill="#F2F5FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Revenue overview</text>
+  <text x="252" y="333" fill="#7788AC" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Monthly revenue across all channels</text>
+  <rect x="730" y="300" width="70" height="24" rx="12" fill="#171F36"/>
+  <text x="765" y="316" text-anchor="middle" fill="#B9C7E5" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">2026</text>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.055" stroke-dasharray="3 5">
+    <path d="M254 362H798"/>
+    <path d="M254 398H798"/>
+    <path d="M254 434H798"/>
+    <path d="M254 470H798"/>
+    <path d="M254 506H798"/>
+  </g>
+  <g fill="#5D6E94" font-family="Consolas, monospace" font-size="8.5">
+    <text x="254" y="358">$60k</text>
+    <text x="254" y="394">$45k</text>
+    <text x="254" y="430">$30k</text>
+    <text x="254" y="466">$15k</text>
+    <text x="254" y="502">$0</text>
+  </g>
+  <path d="M300 484C324 478 332 452 354 458C376 464 384 470 404 444C424 418 434 432 454 434C474 436 488 420 506 402C524 384 540 390 560 372C580 354 592 394 614 372C636 350 656 344 678 356C700 368 720 362 746 344C768 328 780 338 790 326L790 506L300 506Z" fill="url(#ecArea)"/>
+  <path d="M300 484C324 478 332 452 354 458C376 464 384 470 404 444C424 418 434 432 454 434C474 436 488 420 506 402C524 384 540 390 560 372C580 354 592 394 614 372C636 350 656 344 678 356C700 368 720 362 746 344C768 328 780 338 790 326" stroke="url(#ecLine)" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="678" cy="356" r="5" fill="#0F1425" stroke="#BB9FFF" stroke-width="3"/>
+  <rect x="648" y="318" width="62" height="26" rx="8" fill="#1A1F3C" stroke="#A58BFF" stroke-opacity="0.35"/>
+  <text x="679" y="335" text-anchor="middle" fill="#E6DCFF" font-family="Consolas, monospace" font-size="9.5" font-weight="700">$42.8k</text>
+  <circle cx="790" cy="326" r="4" fill="#F08CE3"/>
+
+  <g fill="#63749A" font-family="Consolas, monospace" font-size="8" text-anchor="middle">
+    <text x="300" y="527">Jan</text><text x="345" y="527">Feb</text><text x="390" y="527">Mar</text><text x="435" y="527">Apr</text>
+    <text x="480" y="527">May</text><text x="525" y="527">Jun</text><text x="570" y="527">Jul</text><text x="615" y="527">Aug</text>
+    <text x="660" y="527">Sep</text><text x="705" y="527">Oct</text><text x="750" y="527">Nov</text><text x="790" y="527">Dec</text>
+  </g>
+
+  <!-- Category card -->
+  <rect x="840" y="284" width="324" height="256" rx="18" fill="#101628" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="862" y="315" fill="#F2F5FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Sales by category</text>
+  <text x="862" y="333" fill="#7788AC" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Share of total orders</text>
+  <circle cx="920" cy="416" r="47" stroke="#1B2440" stroke-width="16"/>
+  <circle cx="920" cy="416" r="47" stroke="#9A7BFF" stroke-width="16" stroke-dasharray="130 165" stroke-linecap="round" transform="rotate(-90 920 416)"/>
+  <circle cx="920" cy="416" r="47" stroke="#4DDCF6" stroke-width="16" stroke-dasharray="83 212" stroke-linecap="round" transform="rotate(68 920 416)"/>
+  <circle cx="920" cy="416" r="47" stroke="#5E98FF" stroke-width="16" stroke-dasharray="50 245" stroke-linecap="round" transform="rotate(167 920 416)"/>
+  <text x="920" y="413" text-anchor="middle" fill="#F5F7FF" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">1,284</text>
+  <text x="920" y="427" text-anchor="middle" fill="#7384AA" font-family="Segoe UI, Arial, sans-serif" font-size="8.5">total orders</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <circle cx="996" cy="378" r="4" fill="#9A7BFF"/>
+    <text x="1008" y="381" fill="#C4CFE8" font-size="10.5" font-weight="600">Electronics</text>
+    <text x="1008" y="394" fill="#6E7FA5" font-size="9">$21.4k · 44%</text>
+    <circle cx="996" cy="414" r="4" fill="#4DDCF6"/>
+    <text x="1008" y="417" fill="#C4CFE8" font-size="10.5" font-weight="600">Fashion</text>
+    <text x="1008" y="430" fill="#6E7FA5" font-size="9">$13.6k · 28%</text>
+    <circle cx="996" cy="450" r="4" fill="#5E98FF"/>
+    <text x="1008" y="453" fill="#C4CFE8" font-size="10.5" font-weight="600">Home &amp; living</text>
+    <text x="1008" y="466" fill="#6E7FA5" font-size="9">$8.2k · 17%</text>
+    <circle cx="996" cy="486" r="4" fill="#F08CE3"/>
+    <text x="1008" y="489" fill="#C4CFE8" font-size="10.5" font-weight="600">Other</text>
+    <text x="1008" y="502" fill="#6E7FA5" font-size="9">$5.1k · 11%</text>
+  </g>
+
+  <!-- Recent orders -->
+  <rect x="230" y="560" width="934" height="170" rx="18" fill="#101628" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="252" y="590" fill="#F2F5FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Recent orders</text>
+  <text x="1128" y="590" text-anchor="end" fill="#9A82FF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">View all orders →</text>
+  <g fill="#627397" font-family="Consolas, monospace" font-size="8.5" letter-spacing="0.5">
+    <text x="252" y="618">ORDER</text><text x="362" y="618">CUSTOMER</text><text x="540" y="618">PRODUCT</text><text x="752" y="618">STATUS</text><text x="890" y="618">DATE</text><text x="1032" y="618">AMOUNT</text>
+  </g>
+  <path d="M252 627H1142" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5">
+    <text x="252" y="650" fill="#D7E0F7" font-family="Consolas, monospace" font-weight="600">#ORD-1048</text>
+    <circle cx="370" cy="646" r="10" fill="#5B4FC4"/><text x="370" y="650" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">MC</text>
+    <text x="388" y="650" fill="#D7E0F7" font-weight="600">Maya Chen</text>
+    <text x="540" y="650" fill="#A9B7D5">Wireless Headphones</text>
+    <rect x="752" y="637" width="54" height="18" rx="9" fill="#5FE0A7" fill-opacity="0.13"/><text x="779" y="650" text-anchor="middle" fill="#69E4B0" font-size="8.5" font-weight="700">Paid</text>
+    <text x="890" y="650" fill="#8798BC">Dec 18, 2026</text>
+    <text x="1032" y="650" fill="#F2F5FF" font-weight="700">$129.00</text>
+    <path d="M252 663H1142" stroke="#FFFFFF" stroke-opacity="0.05"/>
+
+    <text x="252" y="684" fill="#D7E0F7" font-family="Consolas, monospace" font-weight="600">#ORD-1047</text>
+    <circle cx="370" cy="680" r="10" fill="#2E8FA8"/><text x="370" y="684" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">LP</text>
+    <text x="388" y="684" fill="#D7E0F7" font-weight="600">Liam Patel</text>
+    <text x="540" y="684" fill="#A9B7D5">Smart Watch Pro</text>
+    <rect x="752" y="671" width="62" height="18" rx="9" fill="#6F9CFF" fill-opacity="0.15"/><text x="783" y="684" text-anchor="middle" fill="#8AB0FF" font-size="8.5" font-weight="700">Shipped</text>
+    <text x="890" y="684" fill="#8798BC">Dec 18, 2026</text>
+    <text x="1032" y="684" fill="#F2F5FF" font-weight="700">$249.00</text>
+    <path d="M252 697H1142" stroke="#FFFFFF" stroke-opacity="0.05"/>
+
+    <text x="252" y="718" fill="#D7E0F7" font-family="Consolas, monospace" font-weight="600">#ORD-1046</text>
+    <circle cx="370" cy="714" r="10" fill="#B24D92"/><text x="370" y="718" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">SO</text>
+    <text x="388" y="718" fill="#D7E0F7" font-weight="600">Sofia Ortiz</text>
+    <text x="540" y="718" fill="#A9B7D5">Minimal Desk Lamp</text>
+    <rect x="752" y="705" width="62" height="18" rx="9" fill="#F4BA64" fill-opacity="0.14"/><text x="783" y="718" text-anchor="middle" fill="#F4C47E" font-size="8.5" font-weight="700">Pending</text>
+    <text x="890" y="718" fill="#8798BC">Dec 17, 2026</text>
+    <text x="1032" y="718" fill="#F2F5FF" font-weight="700">$84.50</text>
+  </g>
+</svg>

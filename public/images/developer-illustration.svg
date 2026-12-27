@@ -1,0 +1,204 @@
+<svg width="720" height="720" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Developer at a futuristic workstation</title>
+  <desc id="desc">Stylized illustration of a developer seated in front of glowing code windows, surrounded by blue and violet light.</desc>
+
+  <defs>
+    <linearGradient id="cardBg" x1="88" y1="52" x2="636" y2="684" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11172B"/>
+      <stop offset="0.52" stop-color="#0B0F1D"/>
+      <stop offset="1" stop-color="#11132A"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(345 286) rotate(58) scale(330 300)">
+      <stop stop-color="#3D83FF" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#536BFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#536BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(556 518) rotate(-132) scale(230 210)">
+      <stop stop-color="#9C63FF" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#9C63FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="158" y1="136" x2="572" y2="566" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4D8DFF" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#5A9AFF"/>
+      <stop offset="0.72" stop-color="#A878FF"/>
+      <stop offset="1" stop-color="#4DE1FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="176" y1="148" x2="518" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14203C"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="personGrad" x1="292" y1="390" x2="442" y2="608" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8CB4FF"/>
+      <stop offset="0.48" stop-color="#7C7CFF"/>
+      <stop offset="1" stop-color="#6A4EE3"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="272" y1="516" x2="459" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#273358"/>
+      <stop offset="0.55" stop-color="#171F3D"/>
+      <stop offset="1" stop-color="#13162E"/>
+    </linearGradient>
+    <linearGradient id="laptopGrad" x1="248" y1="548" x2="480" y2="648" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C1327"/>
+      <stop offset="1" stop-color="#121B36"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#4D8DFF"/>
+      <stop offset="0.5" stop-color="#9A6CFF"/>
+      <stop offset="1" stop-color="#42D9FF"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="44" y="44" width="632" height="632" rx="72"/>
+    </clipPath>
+    <filter id="softGlow" x="100" y="80" width="520" height="420" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="dropShadow" x="140" y="120" width="440" height="300" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#030611" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="44" y="44" width="632" height="632" fill="url(#cardBg)"/>
+    <rect x="44" y="44" width="632" height="632" fill="url(#glowBlue)"/>
+    <rect x="44" y="44" width="632" height="632" fill="url(#glowViolet)"/>
+
+    <!-- Subtle grid -->
+    <g opacity="0.28" stroke="#8196FF" stroke-width="1">
+      <path d="M104 44V676M164 44V676M224 44V676M284 44V676M344 44V676M404 44V676M464 44V676M524 44V676M584 44V676M644 44V676"/>
+      <path d="M44 104H676M44 164H676M44 224H676M44 284H676M44 344H676M44 404H676M44 464H676M44 524H676M44 584H676M44 644H676"/>
+    </g>
+
+    <!-- Glow behind screen -->
+    <ellipse cx="352" cy="278" rx="220" ry="164" fill="#3F82FF" fill-opacity="0.28" filter="url(#softGlow)"/>
+
+    <!-- Orbit rings -->
+    <circle cx="360" cy="360" r="270" stroke="url(#ringGrad)" stroke-width="1.5" opacity="0.75"/>
+    <circle cx="360" cy="360" r="238" stroke="#8DA7FF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 11"/>
+    <circle cx="360" cy="360" r="292" stroke="#8DA7FF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Floating mini cards -->
+    <g opacity="0.9">
+      <rect x="92" y="132" width="112" height="72" rx="17" fill="#11182D" stroke="#6B8DFF" stroke-opacity="0.28"/>
+      <circle cx="116" cy="157" r="10" fill="#4D8DFF" fill-opacity="0.22"/>
+      <path d="M111 157h10M116 152v10" stroke="#73B1FF" stroke-width="2" stroke-linecap="round"/>
+      <rect x="134" y="151" width="46" height="5" rx="2.5" fill="#A9BCE8" fill-opacity="0.7"/>
+      <rect x="134" y="162" width="30" height="4" rx="2" fill="#7D8FB8" fill-opacity="0.55"/>
+      <rect x="108" y="182" width="78" height="6" rx="3" fill="#243154"/>
+      <rect x="108" y="182" width="50" height="6" rx="3" fill="#5C91FF"/>
+    </g>
+
+    <g opacity="0.9">
+      <rect x="520" y="444" width="110" height="88" rx="18" fill="#12182D" stroke="#9B78FF" stroke-opacity="0.3"/>
+      <rect x="538" y="462" width="46" height="5" rx="2.5" fill="#BCC9EC" fill-opacity="0.65"/>
+      <rect x="538" y="475" width="72" height="4" rx="2" fill="#7D8FB8" fill-opacity="0.42"/>
+      <path d="M540 512l14-16 13 8 18-22 14 13 12-18" stroke="#68DCFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="611" cy="477" r="4" fill="#F06BD3"/>
+    </g>
+
+    <!-- Main code window -->
+    <g filter="url(#dropShadow)">
+      <rect x="176" y="150" width="354" height="222" rx="22" fill="url(#screenGrad)" stroke="#7F9DFF" stroke-opacity="0.34" stroke-width="1.5"/>
+      <rect x="176" y="150" width="354" height="42" rx="22" fill="#121C35"/>
+      <rect x="176" y="171" width="354" height="21" fill="#121C35"/>
+      <path d="M176 192H530" stroke="#7F9DFF" stroke-opacity="0.16"/>
+      <circle cx="201" cy="171" r="5" fill="#FF7B93"/>
+      <circle cx="218" cy="171" r="5" fill="#FFD37A"/>
+      <circle cx="235" cy="171" r="5" fill="#6CE6B1"/>
+      <rect x="318" y="165" width="72" height="12" rx="6" fill="#1E2B4B"/>
+      <rect x="338" y="169" width="32" height="4" rx="2" fill="#7F98C9" fill-opacity="0.65"/>
+
+      <!-- Line numbers -->
+      <g fill="#5E719C" font-family="Consolas, monospace" font-size="10" opacity="0.75">
+        <text x="192" y="220">01</text>
+        <text x="192" y="244">02</text>
+        <text x="192" y="268">03</text>
+        <text x="192" y="292">04</text>
+        <text x="192" y="316">05</text>
+        <text x="192" y="340">06</text>
+      </g>
+
+      <!-- Code lines -->
+      <g font-family="Consolas, monospace" font-size="12" font-weight="600">
+        <rect x="220" y="211" width="44" height="8" rx="4" fill="#C79AFF"/>
+        <rect x="270" y="211" width="76" height="8" rx="4" fill="#7DB4FF"/>
+        <rect x="353" y="211" width="17" height="8" rx="4" fill="#94A4C8"/>
+
+        <rect x="238" y="235" width="62" height="8" rx="4" fill="#5EDCF7"/>
+        <rect x="307" y="235" width="88" height="8" rx="4" fill="#8CE7B8"/>
+        <rect x="402" y="235" width="16" height="8" rx="4" fill="#94A4C8"/>
+
+        <rect x="238" y="259" width="48" height="8" rx="4" fill="#5EDCF7"/>
+        <rect x="293" y="259" width="26" height="8" rx="4" fill="#94A4C8"/>
+        <rect x="326" y="259" width="92" height="8" rx="4" fill="#7DB4FF"/>
+
+        <rect x="238" y="283" width="74" height="8" rx="4" fill="#F0A0E4"/>
+        <rect x="319" y="283" width="58" height="8" rx="4" fill="#8CE7B8"/>
+
+        <rect x="220" y="307" width="30" height="8" rx="4" fill="#94A4C8"/>
+        <rect x="238" y="331" width="112" height="8" rx="4" fill="#5E719C" fill-opacity="0.5"/>
+      </g>
+
+      <!-- Mini terminal prompt -->
+      <rect x="442" y="306" width="64" height="40" rx="10" fill="#0A1020" stroke="#557BFF" stroke-opacity="0.35"/>
+      <path d="M454 320l6 5-6 5M464 331h14" stroke="#62DFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Floating small accents -->
+    <g>
+      <circle cx="126" cy="288" r="5" fill="#42D9FF"/>
+      <circle cx="580" cy="236" r="4" fill="#F06BD3"/>
+      <path d="M554 134l5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" fill="#75ABFF" fill-opacity="0.9"/>
+      <path d="M128 522l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Z" fill="#B78BFF" fill-opacity="0.82"/>
+      <rect x="566" y="346" width="14" height="14" rx="4" transform="rotate(28 566 346)" stroke="#5EDCF7" stroke-opacity="0.75" stroke-width="2"/>
+    </g>
+
+    <!-- Developer figure -->
+    <g>
+      <!-- shoulders / torso -->
+      <path d="M246 664c5-86 47-139 113-139s108 53 113 139H246Z" fill="url(#bodyGrad)"/>
+      <path d="M246 664c5-86 47-139 113-139s108 53 113 139" stroke="#7597FF" stroke-opacity="0.33" stroke-width="1.5"/>
+      <!-- neck -->
+      <rect x="338" y="492" width="44" height="54" rx="20" fill="#617BE8"/>
+      <!-- ears -->
+      <ellipse cx="294" cy="450" rx="11" ry="16" fill="#789BFF"/>
+      <ellipse cx="426" cy="450" rx="11" ry="16" fill="#789BFF"/>
+      <!-- face -->
+      <path d="M300 438c0-42 25-73 60-73s60 31 60 73c0 42-25 73-60 73s-60-31-60-73Z" fill="url(#personGrad)"/>
+      <!-- hair -->
+      <path d="M296 438c-4-55 22-90 64-90 43 0 69 35 64 90-9-27-25-43-49-48-10 13-36 19-62 16-6 9-13 20-17 32Z" fill="#10162B"/>
+      <path d="M320 360c30 4 61-2 86-17" stroke="#4E64C8" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+      <!-- glasses -->
+      <g stroke="#E4EDFF" stroke-width="3.2" fill="#0C1328" fill-opacity="0.35">
+        <circle cx="336" cy="449" r="16"/>
+        <circle cx="384" cy="449" r="16"/>
+      </g>
+      <path d="M352 449h16M320 447l-12-4M400 447l10-4" stroke="#E4EDFF" stroke-width="3" stroke-linecap="round"/>
+      <!-- subtle smile -->
+      <path d="M348 484c8 7 17 7 25 0" stroke="#4C55B4" stroke-width="3" stroke-linecap="round"/>
+      <!-- rim light -->
+      <path d="M408 392c20 17 30 46 26 78" stroke="#5FE1FF" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Laptop -->
+    <g>
+      <rect x="247" y="552" width="226" height="116" rx="16" fill="#090D1B"/>
+      <rect x="256" y="560" width="208" height="100" rx="11" fill="url(#laptopGrad)" stroke="#6C94FF" stroke-opacity="0.42" stroke-width="1.5"/>
+      <circle cx="282" cy="584" r="8" fill="#42D9FF" fill-opacity="0.2"/>
+      <path d="M277 586l4-6 3 4 3-7 4 9" stroke="#63DFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="300" y="578" width="82" height="6" rx="3" fill="#A9BDED" fill-opacity="0.72"/>
+      <rect x="300" y="590" width="48" height="4" rx="2" fill="#7E91BC" fill-opacity="0.55"/>
+      <rect x="276" y="612" width="170" height="7" rx="3.5" fill="#223153"/>
+      <rect x="276" y="612" width="104" height="7" rx="3.5" fill="url(#accentLine)"/>
+      <rect x="276" y="628" width="136" height="6" rx="3" fill="#223153"/>
+      <rect x="276" y="640" width="82" height="6" rx="3" fill="#2A3B69"/>
+      <rect x="465" y="566" width="3" height="88" rx="1.5" fill="#748CFF" fill-opacity="0.35"/>
+    </g>
+
+    <!-- Bottom fade details -->
+    <path d="M122 650h80M536 650h58" stroke="url(#accentLine)" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Card border -->
+  <rect x="44.75" y="44.75" width="630.5" height="630.5" rx="71.25" stroke="#9BB3FF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <rect x="44.75" y="44.75" width="630.5" height="630.5" rx="71.25" stroke="url(#ringGrad)" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>

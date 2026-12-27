@@ -1,0 +1,54 @@
+<section id="skills" class="section skills" aria-labelledby="skills-title">
+  <div class="skills__ambient" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading
+      headingId="skills-title"
+      eyebrow="Technical toolkit"
+      title="Skills built for"
+      accent="real products."
+      description="A practical toolkit for designing and shipping complete web applications — from pixel-perfect interfaces to dependable APIs and data."
+    />
+
+    <div class="skills__grid">
+      @for (category of categories; track category.id; let ci = $index) {
+        <div class="skills__cell" [appReveal]="ci * 90">
+          <article [class]="'skill-group glow-border accent-' + category.accent">
+            <header class="skill-group__header">
+              <span class="skill-group__icon" aria-hidden="true">
+                <app-icon [name]="category.icon" [size]="24" />
+              </span>
+              <div class="skill-group__heading">
+                <h3>{{ category.title }}</h3>
+                <p>{{ category.subtitle }}</p>
+              </div>
+              <span class="skill-group__count" aria-hidden="true">{{ padCount(category.skills.length) }}</span>
+            </header>
+
+            <ul class="skill-group__list" [attr.aria-label]="category.title + ' skills'">
+              @for (skill of category.skills; track skill.name; let si = $index) {
+                <li class="skill-group__item" [appReveal]="ci * 80 + si * 55 + 120">
+                  <div [class]="'skill accent-' + skill.tone">
+                    <span class="skill__mark" aria-hidden="true">{{ skill.mark }}</span>
+                    <span class="skill__info">
+                      <strong>{{ skill.name }}</strong>
+                      <small>{{ skill.note }}</small>
+                    </span>
+                    <span class="skill__arrow" aria-hidden="true">
+                      <app-icon name="arrow-up-right" [size]="15" />
+                    </span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </article>
+        </div>
+      }
+    </div>
+
+    <p class="skills__footnote" appReveal [revealDelay]="160">
+      <app-icon name="sparkles" [size]="16" />
+      <span>Always learning — currently going deeper into Angular architecture, testing, and scalable UI systems.</span>
+    </p>
+  </div>
+</section>

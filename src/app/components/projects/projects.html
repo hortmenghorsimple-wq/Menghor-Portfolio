@@ -1,0 +1,233 @@
+<section id="projects" class="section projects" aria-labelledby="projects-title">
+  <div class="projects__ambient" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading
+      headingId="projects-title"
+      eyebrow="Selected work"
+      title="Projects with purpose,"
+      accent="built with care."
+      description="A closer look at management systems designed to solve everyday operational problems — each one shaped around clarity, speed, and a thoughtful user experience."
+    />
+
+    <div class="projects__toolbar" appReveal>
+      <div class="projects__filters" role="group" aria-label="Filter projects by category">
+        @for (filter of filters; track filter) {
+          <button
+            class="projects__filter"
+            type="button"
+            [class.is-active]="activeFilter() === filter"
+            [attr.aria-pressed]="activeFilter() === filter"
+            (click)="setFilter(filter)"
+          >
+            {{ filter }}
+          </button>
+        }
+      </div>
+      <span class="projects__count" aria-live="polite">
+        Showing {{ filteredProjects().length }} of {{ projects.length }} projects
+      </span>
+    </div>
+
+    <div class="projects__grid" appReveal>
+      @for (project of filteredProjects(); track project.id; let i = $index) {
+        <article
+          [class]="'project-card accent-' + project.accent"
+          [style.--card-delay]="i * 75 + 'ms'"
+        >
+          <div class="project-card__media">
+            <img
+              [src]="project.image"
+              [alt]="project.imageAlt"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="project-card__shade" aria-hidden="true"></span>
+
+            <div class="project-card__top">
+              <span class="project-card__category">{{ project.category }}</span>
+              <span class="project-card__number" aria-hidden="true">{{ project.number }}</span>
+            </div>
+
+            <button
+              class="project-card__preview-btn"
+              type="button"
+              [attr.aria-label]="'View details for ' + project.title"
+              (click)="openProject(project, $event.currentTarget)"
+            >
+              <app-icon name="external-link" [size]="16" />
+              <span>View Details</span>
+            </button>
+          </div>
+
+          <div class="project-card__body">
+            <div class="project-card__heading">
+              <h3>{{ project.title }}</h3>
+              <button
+                class="project-card__icon-btn"
+                type="button"
+                [attr.aria-label]="'Open case study for ' + project.title"
+                (click)="openProject(project, $event.currentTarget)"
+              >
+                <app-icon name="arrow-up-right" [size]="18" />
+              </button>
+            </div>
+
+            <p class="project-card__description">{{ project.description }}</p>
+
+            <ul class="project-card__tech" [attr.aria-label]="project.title + ' technology stack'">
+              @for (tech of project.technologies; track tech) {
+                <li>{{ tech }}</li>
+              }
+            </ul>
+
+            <div class="project-card__actions">
+              @if (projectHref(project); as link) {
+                <a
+                  class="btn btn--primary btn--small"
+                  [href]="link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="linkLabel(project) + ' — ' + project.title + ' (opens in a new tab)'"
+                >
+                  <app-icon name="external-link" [size]="15" />
+                  <span>{{ linkLabel(project) }}</span>
+                </a>
+              } @else {
+                <button
+                  class="btn btn--primary btn--small"
+                  type="button"
+                  [attr.aria-label]="'Open the interactive preview for ' + project.title"
+                  (click)="openProject(project, $event.currentTarget)"
+                >
+                  <app-icon name="monitor" [size]="15" />
+                  <span>Live Demo</span>
+                </button>
+              }
+
+              <a
+                class="btn btn--ghost btn--small"
+                [href]="githubUrl(project)"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'View ' + project.title + ' on GitHub'"
+              >
+                <app-icon name="github" [size]="15" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<dialog
+  #projectDialog
+  class="project-dialog"
+  aria-labelledby="project-dialog-title"
+  (close)="onDialogClosed()"
+  (click)="onDialogClick($event)"
+>
+  @if (selectedProject(); as project) {
+    <div [class]="'project-modal accent-' + project.accent">
+      <button
+        class="project-modal__close"
+        type="button"
+        aria-label="Close project details"
+        (click)="closeDialog()"
+      >
+        <app-icon name="close" [size]="20" />
+      </button>
+
+      <div class="project-modal__media">
+        <img
+          [src]="project.image"
+          [alt]="project.imageAlt"
+          width="1200"
+          height="750"
+          decoding="async"
+        />
+        <span class="project-modal__shade" aria-hidden="true"></span>
+        <span class="project-modal__badge">
+          <span>{{ project.number }}</span>
+          {{ project.category }}
+        </span>
+      </div>
+
+      <div class="project-modal__content">
+        <div class="project-modal__intro">
+          <span class="kicker">Project case study</span>
+          <h3 id="project-dialog-title">{{ project.title }}</h3>
+          <p class="project-modal__lead">{{ project.description }}</p>
+          <p class="project-modal__desc">{{ project.longDescription }}</p>
+        </div>
+
+        <div class="project-modal__details">
+          <div>
+            <h4>What's inside</h4>
+            <ul class="project-modal__features">
+              @for (feature of project.features; track feature) {
+                <li>
+                  <span class="project-modal__check" aria-hidden="true">
+                    <app-icon name="check" [size]="12" />
+                  </span>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+          </div>
+
+          <aside class="project-modal__side">
+            <div>
+              <h4>Tech stack</h4>
+              <ul class="project-modal__tech">
+                @for (tech of project.technologies; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="project-modal__actions">
+              @if (projectHref(project); as link) {
+                <a
+                  class="btn btn--primary btn--block"
+                  [href]="link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <app-icon name="external-link" [size]="17" />
+                  <span>{{ linkLabel(project) }}</span>
+                </a>
+              } @else {
+                <a class="btn btn--primary btn--block" href="#contact" (click)="goToContact($event)">
+                  <span>Discuss a similar project</span>
+                  <app-icon name="arrow-right" [size]="17" />
+                </a>
+              }
+
+              <a
+                class="btn btn--ghost btn--block"
+                [href]="githubUrl(project)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <app-icon name="github" [size]="17" />
+                <span>View on GitHub</span>
+              </a>
+            </div>
+
+            @if (!projectHref(project)) {
+              <p class="project-modal__note">
+                Interactive case study preview — a public project link hasn't been added yet.
+              </p>
+            }
+          </aside>
+        </div>
+      </div>
+    </div>
+  }
+</dialog>

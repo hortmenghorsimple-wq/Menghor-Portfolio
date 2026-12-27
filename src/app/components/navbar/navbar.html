@@ -1,0 +1,115 @@
+<header class="site-header" [class.is-scrolled]="isScrolled()">
+  <div
+    class="menu-backdrop"
+    [class.is-open]="menuOpen()"
+    aria-hidden="true"
+    (click)="closeMenu()"
+  ></div>
+
+  <nav class="navbar container" aria-label="Primary navigation">
+    <a
+      class="brand"
+      href="#home"
+      [attr.aria-label]="profile.name + ' — back to home'"
+      (click)="navigate($event, 'home')"
+    >
+      <span class="brand__mark" aria-hidden="true"><span>{{ profile.initials }}</span></span>
+      <span class="brand__text">{{ profile.brand.split('.')[0] }}<span>.{{ profile.brand.split('.')[1] }}</span></span>
+    </a>
+
+    <div class="nav-links" #navLinks>
+      <span
+        class="nav-links__indicator"
+        aria-hidden="true"
+        [class.is-ready]="indicatorReady()"
+        [style.top.px]="indicatorTop()"
+        [style.height.px]="indicatorHeight()"
+        [style.width.px]="indicatorWidth()"
+        [style.transform]="'translateX(' + indicatorLeft() + 'px)'"
+      ></span>
+      @for (item of navItems; track item.id) {
+        <a
+          class="nav-link"
+          [class.is-active]="activeId() === item.id"
+          [attr.href]="'#' + item.id"
+          [attr.data-section]="item.id"
+          [attr.aria-current]="activeId() === item.id ? 'location' : null"
+          (click)="navigate($event, item.id)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </div>
+
+    <div class="nav-actions">
+      <a class="nav-cta" href="#contact" (click)="navigate($event, 'contact')">
+        <span class="nav-cta__dot" aria-hidden="true"></span>
+        <span>Let's talk</span>
+        <app-icon name="arrow-up-right" [size]="15" />
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        [class.is-open]="menuOpen()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        (click)="toggleMenu()"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <span class="scroll-progress" aria-hidden="true">
+      <span [style.transform]="'scaleX(' + scrollProgress() / 100 + ')'"></span>
+    </span>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="mobile-menu"
+    [class.is-open]="menuOpen()"
+    [attr.aria-hidden]="!menuOpen()"
+    [attr.inert]="menuOpen() ? null : ''"
+  >
+    <div class="mobile-menu__inner">
+      <div class="mobile-menu__list">
+        @for (item of navItems; track item.id; let i = $index) {
+          <a
+            class="mobile-menu__link"
+            [class.is-active]="activeId() === item.id"
+            [attr.href]="'#' + item.id"
+            [style.--menu-delay]="80 + i * 55 + 'ms'"
+            [attr.aria-current]="activeId() === item.id ? 'location' : null"
+            (click)="navigate($event, item.id)"
+          >
+            <span class="mobile-menu__index" aria-hidden="true">0{{ i + 1 }}</span>
+            <span>{{ item.label }}</span>
+            <app-icon name="arrow-up-right" [size]="18" />
+          </a>
+        }
+      </div>
+
+      <a class="btn btn--primary btn--block mobile-menu__cta" href="#contact" (click)="navigate($event, 'contact')">
+        Start a conversation
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+
+      <div class="mobile-menu__socials" aria-label="Social links">
+        @for (social of profile.socials; track social.label) {
+          <a
+            class="mobile-menu__social"
+            [href]="social.url"
+            [attr.target]="social.url.startsWith('http') ? '_blank' : null"
+            [attr.rel]="social.url.startsWith('http') ? 'noopener noreferrer' : null"
+            [attr.aria-label]="social.label"
+          >
+            <app-icon [name]="social.icon" [size]="18" />
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</header>

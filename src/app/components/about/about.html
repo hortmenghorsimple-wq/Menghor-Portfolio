@@ -1,0 +1,126 @@
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="about__ambient" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__visual" appReveal revealFrom="left">
+        <div class="about__halo" aria-hidden="true"></div>
+
+        <figure class="about__portrait">
+          <img
+            [src]="profile.about.image"
+            [alt]="profile.about.imageAlt"
+            width="1086"
+            height="1448"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="sr-only">{{ profile.name }}, {{ profile.role }}</figcaption>
+        </figure>
+
+        <div class="about__badge about__badge--top" aria-hidden="true">
+          <span class="about__badge-icon"><app-icon name="code" [size]="17" /></span>
+          <span class="about__badge-copy">
+            <strong>Clean code</strong>
+            <small>Built to last</small>
+          </span>
+        </div>
+
+        <div class="about__badge about__badge--bottom" aria-hidden="true">
+          <span class="about__badge-dot"></span>
+          <span class="about__badge-copy">
+            <strong>Open to work</strong>
+            <small>Internships · Freelance</small>
+          </span>
+        </div>
+
+        <span class="about__shape about__shape--ring" aria-hidden="true"></span>
+        <span class="about__shape about__shape--dots" aria-hidden="true"></span>
+        <span class="about__shape about__shape--square" aria-hidden="true"></span>
+      </div>
+
+      <div class="about__content" appReveal revealFrom="right" [revealDelay]="120">
+        <span class="kicker">
+          <span class="kicker__line" aria-hidden="true"></span>
+          About me
+        </span>
+
+        <h2 id="about-title" class="about__title">
+          Turning curiosity into
+          <span class="gradient-text">crafted products.</span>
+        </h2>
+
+        <p class="about__lead">{{ profile.about.lead }}</p>
+
+        <div class="about__chapters">
+          <article class="about__chapter">
+            <span class="about__chapter-icon" aria-hidden="true">
+              <app-icon name="terminal" [size]="19" />
+            </span>
+            <div>
+              <h3>My coding journey</h3>
+              <p>{{ profile.about.story }}</p>
+            </div>
+          </article>
+
+          <article class="about__chapter">
+            <span class="about__chapter-icon" aria-hidden="true">
+              <app-icon name="heart" [size]="19" />
+            </span>
+            <div>
+              <h3>What drives me</h3>
+              <p>{{ profile.about.passion }}</p>
+            </div>
+          </article>
+
+          <article class="about__chapter">
+            <span class="about__chapter-icon" aria-hidden="true">
+              <app-icon name="target" [size]="19" />
+            </span>
+            <div>
+              <h3>Where I'm headed</h3>
+              <p>{{ profile.about.goal }}</p>
+            </div>
+          </article>
+        </div>
+
+        <ul class="about__highlights" aria-label="Working principles">
+          @for (highlight of profile.about.highlights; track highlight) {
+            <li>
+              <span class="about__check" aria-hidden="true"><app-icon name="check" [size]="12" /></span>
+              {{ highlight }}
+            </li>
+          }
+        </ul>
+
+        <div class="about__actions">
+          <a
+            class="btn btn--primary"
+            [href]="profile.resumeUrl"
+            [attr.download]="profile.resumeFileName"
+          >
+            <app-icon name="download" [size]="18" />
+            <span>Download CV</span>
+          </a>
+          <a class="btn btn--ghost" href="#contact" (click)="scrollTo($event, 'contact')">
+            <span>Let's connect</span>
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about__stats" appReveal [revealDelay]="80" aria-label="Portfolio statistics">
+      @for (stat of profile.stats; track stat.label; let i = $index) {
+        <div class="about__stat" [appReveal]="i * 90 + 100">
+          <span class="about__stat-value" aria-hidden="true">
+            <span [appCountUp]="stat.value" [countDuration]="1100 + i * 150">{{ stat.value }}</span>
+            <span class="about__stat-suffix">{{ stat.suffix }}</span>
+          </span>
+          <span class="sr-only">{{ stat.value }}{{ stat.suffix }} {{ stat.label }}</span>
+          <span class="about__stat-label" aria-hidden="true">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

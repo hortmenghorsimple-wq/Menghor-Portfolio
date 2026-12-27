@@ -1,0 +1,226 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="htTitle htDesc">
+  <title id="htTitle">Hotel Management System dashboard preview</title>
+  <desc id="htDesc">A teal and navy hotel front desk dashboard with occupancy metrics, a reservation timeline, arriving guests, and housekeeping status.</desc>
+  <defs>
+    <linearGradient id="htBg" x1="126" y1="26" x2="1102" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1924"/>
+      <stop offset="0.55" stop-color="#08111A"/>
+      <stop offset="1" stop-color="#0D1830"/>
+    </linearGradient>
+    <radialGradient id="htGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 230) rotate(140) scale(390 300)">
+      <stop stop-color="#36D7E8" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#36D7E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="htBrand" x1="22" y1="82" x2="56" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45E0EE"/>
+      <stop offset="1" stop-color="#2B7FDE"/>
+    </linearGradient>
+    <linearGradient id="htBarA" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#2A8BA2"/>
+      <stop offset="1" stop-color="#43D9E8"/>
+    </linearGradient>
+    <linearGradient id="htBarB" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#5545B9"/>
+      <stop offset="1" stop-color="#9A7DFF"/>
+    </linearGradient>
+    <linearGradient id="htBarC" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#9A6830"/>
+      <stop offset="1" stop-color="#F0BF74"/>
+    </linearGradient>
+    <filter id="htShadow" x="210" y="140" width="990" height="610" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#02060C" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#htBg)"/>
+  <rect width="1200" height="750" fill="url(#htGlow)"/>
+
+  <!-- Browser bar -->
+  <rect width="1200" height="54" fill="#0A141E"/>
+  <circle cx="28" cy="27" r="5" fill="#FF7088"/>
+  <circle cx="47" cy="27" r="5" fill="#F4C45F"/>
+  <circle cx="66" cy="27" r="5" fill="#5FE0A7"/>
+  <rect x="92" y="14" width="318" height="26" rx="13" fill="#101D2A"/>
+  <circle cx="108" cy="27" r="4" stroke="#7F9BB0" stroke-width="1.5"/>
+  <text x="122" y="31" fill="#8DA9BD" font-family="Consolas, monospace" font-size="11">staywise.app/front-desk</text>
+  <rect x="1060" y="16" width="104" height="22" rx="11" fill="#101D2A"/>
+  <circle cx="1075" cy="27" r="4" fill="#5FE0A7"/>
+  <text x="1086" y="31" fill="#A8C2D4" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">Shift open</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="54" width="190" height="696" fill="#08111A"/>
+  <path d="M190 54V750" stroke="#FFFFFF" stroke-opacity="0.07"/>
+  <rect x="20" y="82" width="34" height="34" rx="11" fill="url(#htBrand)"/>
+  <path d="M27 105V95l10-5 10 5v10M32 105v-5h10v5" stroke="#06202B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="98" fill="#F2F9FC" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">staywise</text>
+  <text x="66" y="113" fill="#5F7E8F" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1">HOTEL SUITE</text>
+
+  <text x="22" y="151" fill="#4F6E80" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1.3">FRONT OFFICE</text>
+  <rect x="12" y="164" width="166" height="38" rx="11" fill="#36D7E8" fill-opacity="0.14" stroke="#44D8E8" stroke-opacity="0.34"/>
+  <rect x="26" y="177" width="6" height="6" rx="1.5" fill="#64E4F0"/>
+  <rect x="35" y="177" width="6" height="6" rx="1.5" fill="#64E4F0"/>
+  <rect x="26" y="186" width="6" height="6" rx="1.5" fill="#64E4F0"/>
+  <rect x="35" y="186" width="6" height="6" rx="1.5" fill="#64E4F0"/>
+  <text x="52" y="187" fill="#F2FBFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Front desk</text>
+
+  <g fill="#6B8A9D" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+    <rect x="26" y="226" width="14" height="13" rx="3" stroke="#6B8A9D" stroke-width="1.8"/><path d="M26 231h14M33 226v13" stroke="#6B8A9D" stroke-width="1.5"/><text x="52" y="237">Reservations</text>
+    <path d="M27 273h12v14H27zM30 270v6M36 270v6" stroke="#6B8A9D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="52" y="283">Rooms</text>
+    <circle cx="34" cy="322" r="6.5" stroke="#6B8A9D" stroke-width="1.8"/><path d="M26 337c2-4 14-4 16 0" stroke="#6B8A9D" stroke-width="1.8" stroke-linecap="round"/><text x="52" y="330">Guests</text>
+    <path d="M27 376h14M27 382h9M27 388h12" stroke="#6B8A9D" stroke-width="2" stroke-linecap="round"/><text x="52" y="385">Billing</text>
+    <circle cx="34" cy="431" r="6" stroke="#6B8A9D" stroke-width="1.8"/><circle cx="34" cy="431" r="2" fill="#6B8A9D"/><text x="52" y="435">Settings</text>
+  </g>
+
+  <rect x="16" y="588" width="158" height="116" rx="17" fill="#0E2432" stroke="#48D6E6" stroke-opacity="0.26"/>
+  <circle cx="42" cy="616" r="12" fill="#38D8E8" fill-opacity="0.18"/>
+  <path d="M42 609v8l5 3" stroke="#7EEAF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="650" fill="#E6F8FC" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Check-in window</text>
+  <text x="30" y="666" fill="#85A8B9" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">14:00 – 23:00 today</text>
+  <rect x="30" y="678" width="104" height="15" rx="7.5" fill="#2A9EB4"/>
+  <text x="82" y="689" text-anchor="middle" fill="#F4FDFF" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700">View arrivals</text>
+
+  <!-- Header -->
+  <text x="224" y="103" fill="#F4FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.7">Front desk</text>
+  <text x="224" y="126" fill="#7E9AAD" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Monday, 14 September · Good morning, Hort.</text>
+  <rect x="872" y="84" width="146" height="36" rx="18" fill="#0E1C28" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="892" y="106" fill="#9DB7C9" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600">Search guest or room</text>
+  <rect x="1030" y="84" width="140" height="36" rx="18" fill="#2FAFC4"/>
+  <path d="M1050 102h12M1056 96v12" stroke="#F4FDFF" stroke-width="2" stroke-linecap="round"/>
+  <text x="1070" y="106" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">New reservation</text>
+
+  <!-- KPI row -->
+  <g filter="url(#htShadow)">
+    <rect x="224" y="156" width="226" height="104" rx="17" fill="#0E1C28" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="244" y="183" fill="#80A0B2" font-family="Segoe UI, Arial, sans-serif" font-size="11">Occupancy rate</text>
+    <text x="244" y="221" fill="#F4FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">82%</text>
+    <rect x="244" y="234" width="70" height="6" rx="3" fill="#172D3B"/><rect x="244" y="234" width="57" height="6" rx="3" fill="#3ED9E8"/>
+    <circle cx="405" cy="211" r="23" stroke="#18303E" stroke-width="6"/><circle cx="405" cy="211" r="23" stroke="#3ED9E8" stroke-width="6" stroke-linecap="round" stroke-dasharray="118 145" transform="rotate(-90 405 211)"/>
+    <text x="405" y="215" text-anchor="middle" fill="#A7DDE5" font-family="Consolas, monospace" font-size="9" font-weight="700">+4%</text>
+
+    <rect x="462" y="156" width="226" height="104" rx="17" fill="#0E1C28" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="482" y="183" fill="#80A0B2" font-family="Segoe UI, Arial, sans-serif" font-size="11">Arrivals today</text>
+    <text x="482" y="221" fill="#F4FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">24</text>
+    <text x="482" y="242" fill="#69E4C0" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">18 checked in · 6 expected</text>
+    <path d="M624 232l10-18 10 18" stroke="#4CDDEC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="634" cy="202" r="16" fill="#3ED9E8" fill-opacity="0.1"/>
+
+    <rect x="700" y="156" width="226" height="104" rx="17" fill="#0E1C28" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="720" y="183" fill="#80A0B2" font-family="Segoe UI, Arial, sans-serif" font-size="11">Departures today</text>
+    <text x="720" y="221" fill="#F4FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">18</text>
+    <text x="720" y="242" fill="#A9C0CE" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">11 completed · 7 pending</text>
+    <circle cx="870" cy="204" r="16" fill="#9B7DFF" fill-opacity="0.12"/>
+    <path d="M863 199h14v12h-14zM867 195v6M875 195v6" stroke="#B4A0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="938" y="156" width="232" height="104" rx="17" fill="#0E1C28" stroke="#FFFFFF" stroke-opacity="0.07"/>
+    <text x="958" y="183" fill="#80A0B2" font-family="Segoe UI, Arial, sans-serif" font-size="11">Available rooms</text>
+    <text x="958" y="221" fill="#F4FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.8">36</text>
+    <text x="958" y="242" fill="#A9C0CE" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">of 58 rooms ready</text>
+    <g fill="#2C4555">
+      <rect x="1084" y="194" width="10" height="10" rx="2"/><rect x="1098" y="194" width="10" height="10" rx="2"/><rect x="1112" y="194" width="10" height="10" rx="2"/><rect x="1126" y="194" width="10" height="10" rx="2"/>
+      <rect x="1084" y="208" width="10" height="10" rx="2"/><rect x="1098" y="208" width="10" height="10" rx="2"/><rect x="1112" y="208" width="10" height="10" rx="2"/><rect x="1126" y="208" width="10" height="10" rx="2"/>
+      <rect x="1084" y="222" width="10" height="10" rx="2"/><rect x="1098" y="222" width="10" height="10" rx="2"/><rect x="1112" y="222" width="10" height="10" rx="2"/><rect x="1126" y="222" width="10" height="10" rx="2"/>
+    </g>
+    <g fill="#3ED9E8">
+      <rect x="1098" y="208" width="10" height="10" rx="2"/><rect x="1126" y="194" width="10" height="10" rx="2"/><rect x="1112" y="222" width="10" height="10" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Reservations timeline -->
+  <rect x="224" y="282" width="606" height="272" rx="18" fill="#0D1A26" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="246" y="313" fill="#F2FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Reservations timeline</text>
+  <text x="246" y="331" fill="#7191A4" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">14 – 20 September · 6 rooms shown</text>
+  <rect x="692" y="297" width="116" height="25" rx="12.5" fill="#132532"/>
+  <text x="750" y="313" text-anchor="middle" fill="#A9C5D5" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">This week</text>
+
+  <g fill="#6C8C9F" font-family="Consolas, monospace" font-size="8.5" text-anchor="middle">
+    <text x="310" y="358">MON 14</text><text x="382" y="358">TUE 15</text><text x="454" y="358">WED 16</text><text x="526" y="358">THU 17</text><text x="598" y="358">FRI 18</text><text x="670" y="358">SAT 19</text><text x="742" y="358">SUN 20</text>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity="0.055">
+    <path d="M274 366H812M310 366V532M382 366V532M454 366V532M526 366V532M598 366V532M670 366V532M742 366V532"/>
+  </g>
+
+  <g font-family="Consolas, monospace" font-size="9.5" fill="#B4CCD8">
+    <text x="246" y="397">101</text><text x="246" y="431">102</text><text x="246" y="465">103</text><text x="246" y="499">104</text>
+  </g>
+  <rect x="318" y="378" width="140" height="24" rx="8" fill="url(#htBarA)"/>
+  <text x="330" y="394" fill="#06202A" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">M. Chen · 3 nights</text>
+  <rect x="470" y="412" width="150" height="24" rx="8" fill="url(#htBarB)"/>
+  <text x="482" y="428" fill="#F2EEFF" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">L. Patel · 2 nights</text>
+  <rect x="346" y="446" width="104" height="24" rx="8" fill="url(#htBarC)"/>
+  <text x="358" y="462" fill="#2A1B05" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">S. Ortiz</text>
+  <rect x="526" y="480" width="166" height="24" rx="8" fill="url(#htBarA)"/>
+  <text x="538" y="496" fill="#06202A" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">D. Kim · 3 nights</text>
+
+  <g font-family="Consolas, monospace" font-size="9.5" fill="#B4CCD8">
+    <text x="246" y="532">201</text>
+  </g>
+  <rect x="390" y="513" width="136" height="24" rx="8" fill="url(#htBarB)"/>
+  <text x="402" y="529" fill="#F2EEFF" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">H. Menghor · 2 nights</text>
+  <rect x="638" y="513" width="132" height="24" rx="8" fill="#2A7D8F" fill-opacity="0.8"/>
+  <text x="650" y="529" fill="#DDF8FC" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">E. Novak</text>
+
+  <!-- Arrivals card -->
+  <rect x="846" y="282" width="324" height="272" rx="18" fill="#0D1A26" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="868" y="313" fill="#F2FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Today's arrivals</text>
+  <text x="1150" y="313" text-anchor="end" fill="#55D9E7" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600">View all</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <circle cx="884" cy="350" r="15" fill="#255E78"/><text x="884" y="354" text-anchor="middle" fill="#E8FAFD" font-size="9.5" font-weight="700">MC</text>
+    <text x="910" y="348" fill="#E1F2F8" font-size="11" font-weight="600">Maya Chen</text>
+    <text x="910" y="362" fill="#7293A5" font-size="9.5">Deluxe Suite · 3 nights</text>
+    <rect x="1052" y="340" width="94" height="22" rx="11" fill="#5FE0A7" fill-opacity="0.12"/>
+    <text x="1099" y="354" text-anchor="middle" fill="#69E4B0" font-size="9" font-weight="700">Checked in</text>
+    <path d="M868 377H1148" stroke="#FFFFFF" stroke-opacity="0.06"/>
+
+    <circle cx="884" cy="403" r="15" fill="#5B4AA8"/><text x="884" y="407" text-anchor="middle" fill="#F3EEFF" font-size="9.5" font-weight="700">LP</text>
+    <text x="910" y="401" fill="#E1F2F8" font-size="11" font-weight="600">Liam Patel</text>
+    <text x="910" y="415" fill="#7293A5" font-size="9.5">Sea View Room · 2 nights</text>
+    <rect x="1052" y="393" width="94" height="22" rx="11" fill="#6FA2FF" fill-opacity="0.14"/>
+    <text x="1099" y="407" text-anchor="middle" fill="#8DB6FF" font-size="9" font-weight="700">Arriving 15:00</text>
+    <path d="M868 430H1148" stroke="#FFFFFF" stroke-opacity="0.06"/>
+
+    <circle cx="884" cy="456" r="15" fill="#9A6630"/><text x="884" y="460" text-anchor="middle" fill="#FFF3DC" font-size="9.5" font-weight="700">SO</text>
+    <text x="910" y="454" fill="#E1F2F8" font-size="11" font-weight="600">Sofia Ortiz</text>
+    <text x="910" y="468" fill="#7293A5" font-size="9.5">Garden Twin · 1 night</text>
+    <rect x="1052" y="446" width="94" height="22" rx="11" fill="#F4BF74" fill-opacity="0.13"/>
+    <text x="1099" y="460" text-anchor="middle" fill="#F4C98B" font-size="9" font-weight="700">Arriving 16:30</text>
+    <path d="M868 483H1148" stroke="#FFFFFF" stroke-opacity="0.06"/>
+
+    <circle cx="884" cy="509" r="15" fill="#8B4C7D"/><text x="884" y="513" text-anchor="middle" fill="#FFEFFB" font-size="9.5" font-weight="700">DK</text>
+    <text x="910" y="507" fill="#E1F2F8" font-size="11" font-weight="600">Daniel Kim</text>
+    <text x="910" y="521" fill="#7293A5" font-size="9.5">Executive King · 3 nights</text>
+    <rect x="1052" y="499" width="94" height="22" rx="11" fill="#6FA2FF" fill-opacity="0.14"/>
+    <text x="1099" y="513" text-anchor="middle" fill="#8DB6FF" font-size="9" font-weight="700">Arriving 18:00</text>
+  </g>
+
+  <!-- Housekeeping -->
+  <rect x="224" y="574" width="946" height="156" rx="18" fill="#0D1A26" stroke="#FFFFFF" stroke-opacity="0.075"/>
+  <text x="246" y="604" fill="#F2FAFD" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Housekeeping status</text>
+  <text x="1150" y="604" text-anchor="end" fill="#6C8DA1" font-family="Consolas, monospace" font-size="9">UPDATED 2 MIN AGO</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="246" y="622" width="210" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    <circle cx="270" cy="646" r="6" fill="#5FE0A7"/>
+    <text x="284" y="650" fill="#B9D4DF" font-size="10.5" font-weight="600">Clean &amp; ready</text>
+    <text x="270" y="682" fill="#F2FAFD" font-size="24" font-weight="700">36</text>
+    <rect x="310" y="672" width="126" height="6" rx="3" fill="#19303E"/><rect x="310" y="672" width="78" height="6" rx="3" fill="#5FE0A7"/>
+
+    <rect x="470" y="622" width="210" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    <circle cx="494" cy="646" r="6" fill="#4CDDEC"/>
+    <text x="508" y="650" fill="#B9D4DF" font-size="10.5" font-weight="600">Occupied</text>
+    <text x="494" y="682" fill="#F2FAFD" font-size="24" font-weight="700">42</text>
+    <rect x="534" y="672" width="126" height="6" rx="3" fill="#19303E"/><rect x="534" y="672" width="92" height="6" rx="3" fill="#4CDDEC"/>
+
+    <rect x="694" y="622" width="210" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    <circle cx="718" cy="646" r="6" fill="#F3BD6D"/>
+    <text x="732" y="650" fill="#B9D4DF" font-size="10.5" font-weight="600">Cleaning in progress</text>
+    <text x="718" y="682" fill="#F2FAFD" font-size="24" font-weight="700">8</text>
+    <rect x="758" y="672" width="126" height="6" rx="3" fill="#19303E"/><rect x="758" y="672" width="28" height="6" rx="3" fill="#F3BD6D"/>
+
+    <rect x="918" y="622" width="232" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.05"/>
+    <circle cx="942" cy="646" r="6" fill="#A98BFF"/>
+    <text x="956" y="650" fill="#B9D4DF" font-size="10.5" font-weight="600">Out of order</text>
+    <text x="942" y="682" fill="#F2FAFD" font-size="24" font-weight="700">3</text>
+    <text x="978" y="680" fill="#7E9CAE" font-size="9.5">Rooms 204, 305, 412</text>
+  </g>
+</svg>

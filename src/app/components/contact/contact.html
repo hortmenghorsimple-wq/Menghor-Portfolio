@@ -1,0 +1,285 @@
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="contact__ambient contact__ambient--one" aria-hidden="true"></div>
+  <div class="contact__ambient contact__ambient--two" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading
+      headingId="contact-title"
+      eyebrow="Let's connect"
+      title="Have an idea worth"
+      accent="building?"
+      description="Tell me a little about it. Whether you're looking for a developer for your team, a partner for your next product, or simply want to say hello — I'd love to hear from you."
+    />
+
+    <div class="contact__grid">
+      <div class="contact__info" appReveal revealFrom="left">
+        <div class="contact__pitch">
+          <span class="contact__availability">
+            <span class="contact__availability-dot" aria-hidden="true"></span>
+            {{ profile.availability }}
+          </span>
+          <h3>Let's create something <span class="gradient-text">people love to use.</span></h3>
+          <p>
+            I'm always excited to learn, collaborate, and take on thoughtful projects. Pick the
+            channel that works best for you, or use the form to start an email draft.
+          </p>
+        </div>
+
+        <div class="contact__channels" aria-label="Contact channels">
+          @for (social of profile.socials; track social.label) {
+            <a
+              class="contact-channel"
+              [href]="social.url"
+              [attr.target]="social.url.startsWith('http') ? '_blank' : null"
+              [attr.rel]="social.url.startsWith('http') ? 'noopener noreferrer' : null"
+            >
+              <span class="contact-channel__icon" aria-hidden="true">
+                <app-icon [name]="social.icon" [size]="19" />
+              </span>
+              <span class="contact-channel__copy">
+                <small>{{ social.label }}</small>
+                <strong>{{ social.handle }}</strong>
+              </span>
+              <span class="contact-channel__arrow" aria-hidden="true">
+                <app-icon name="arrow-up-right" [size]="16" />
+              </span>
+            </a>
+          }
+        </div>
+
+        <div class="contact__meta">
+          <span><app-icon name="globe" [size]="15" /> {{ profile.location }}</span>
+          <span><app-icon name="clock" [size]="15" /> Flexible across time zones</span>
+        </div>
+
+        <div class="contact__note">
+          <app-icon name="sparkles" [size]="18" />
+          <p>
+            <strong>Frontend-only contact form.</strong>
+            Submitting opens your email app with a pre-filled draft. No data is sent, stored, or
+            processed by this website.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-form-card" appReveal revealFrom="right" [revealDelay]="120">
+        <div class="contact-form-card__head">
+          <div>
+            <span class="kicker">Send a message</span>
+            <h3>Start a conversation</h3>
+          </div>
+          <span class="contact-form-card__badge">
+            <span aria-hidden="true"></span>
+            Open to messages
+          </span>
+        </div>
+
+        <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="contact-form__row">
+            <div
+              class="field"
+              [class.is-invalid]="showNameError"
+              [class.is-valid]="fullNameControl.valid && fullNameControl.touched"
+            >
+              <div class="field__control">
+                <span class="field__icon" aria-hidden="true">
+                  <app-icon name="user" [size]="18" />
+                </span>
+                <input
+                  id="contact-full-name"
+                  type="text"
+                  formControlName="fullName"
+                  placeholder=" "
+                  autocomplete="name"
+                  maxlength="60"
+                  [attr.aria-invalid]="showNameError"
+                  [attr.aria-describedby]="showNameError ? 'contact-name-error' : null"
+                />
+                <label class="field__label" for="contact-full-name">Full Name</label>
+                @if (showNameError) {
+                  <span class="field__status field__status--error" aria-hidden="true">!</span>
+                } @else if (fullNameControl.valid && fullNameControl.touched) {
+                  <span class="field__status" aria-hidden="true">
+                    <app-icon name="check" [size]="12" />
+                  </span>
+                }
+              </div>
+              @if (showNameError) {
+                <p class="field__error" id="contact-name-error">
+                  <app-icon name="message" [size]="13" />
+                  <span>{{ nameError }}</span>
+                </p>
+              }
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="showEmailError"
+              [class.is-valid]="emailControl.valid && emailControl.touched"
+            >
+              <div class="field__control">
+                <span class="field__icon" aria-hidden="true">
+                  <app-icon name="mail" [size]="18" />
+                </span>
+                <input
+                  id="contact-email"
+                  type="email"
+                  formControlName="email"
+                  placeholder=" "
+                  autocomplete="email"
+                  inputmode="email"
+                  maxlength="120"
+                  [attr.aria-invalid]="showEmailError"
+                  [attr.aria-describedby]="showEmailError ? 'contact-email-error' : null"
+                />
+                <label class="field__label" for="contact-email">Email Address</label>
+                @if (showEmailError) {
+                  <span class="field__status field__status--error" aria-hidden="true">!</span>
+                } @else if (emailControl.valid && emailControl.touched) {
+                  <span class="field__status" aria-hidden="true">
+                    <app-icon name="check" [size]="12" />
+                  </span>
+                }
+              </div>
+              @if (showEmailError) {
+                <p class="field__error" id="contact-email-error">
+                  <app-icon name="message" [size]="13" />
+                  <span>{{ emailError }}</span>
+                </p>
+              }
+            </div>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="showSubjectError"
+            [class.is-valid]="subjectControl.valid && subjectControl.touched"
+          >
+            <div class="field__control">
+              <span class="field__icon" aria-hidden="true">
+                <app-icon name="message" [size]="18" />
+              </span>
+              <input
+                id="contact-subject"
+                type="text"
+                formControlName="subject"
+                placeholder=" "
+                autocomplete="off"
+                maxlength="100"
+                [attr.aria-invalid]="showSubjectError"
+                [attr.aria-describedby]="showSubjectError ? 'contact-subject-error' : null"
+              />
+              <label class="field__label" for="contact-subject">Subject</label>
+              @if (showSubjectError) {
+                <span class="field__status field__status--error" aria-hidden="true">!</span>
+              } @else if (subjectControl.valid && subjectControl.touched) {
+                <span class="field__status" aria-hidden="true">
+                  <app-icon name="check" [size]="12" />
+                </span>
+              }
+            </div>
+            @if (showSubjectError) {
+              <p class="field__error" id="contact-subject-error">
+                <app-icon name="message" [size]="13" />
+                <span>{{ subjectError }}</span>
+              </p>
+            }
+          </div>
+
+          <div
+            class="field field--textarea"
+            [class.is-invalid]="showMessageError"
+            [class.is-valid]="messageControl.valid && messageControl.touched"
+          >
+            <div class="field__control">
+              <span class="field__icon" aria-hidden="true">
+                <app-icon name="message" [size]="18" />
+              </span>
+              <textarea
+                id="contact-message"
+                formControlName="message"
+                placeholder=" "
+                rows="5"
+                maxlength="1000"
+                [attr.aria-invalid]="showMessageError"
+                [attr.aria-describedby]="showMessageError ? 'contact-message-error' : null"
+              ></textarea>
+              <label class="field__label" for="contact-message">Your Message</label>
+            </div>
+            <div class="field__meta">
+              @if (showMessageError) {
+                <p class="field__error" id="contact-message-error">
+                  <app-icon name="message" [size]="13" />
+                  <span>{{ messageError }}</span>
+                </p>
+              } @else {
+                <span></span>
+              }
+              <span
+                class="field__counter"
+                [class.is-near-limit]="messageControl.value.length > 900"
+                aria-hidden="true"
+              >
+                {{ messageControl.value.length }} / 1000
+              </span>
+            </div>
+          </div>
+
+          <div class="contact-form__footer">
+            <p class="contact-form__hint">
+              <app-icon name="mail" [size]="15" />
+              <span>Opens your email app — nothing is sent from this site.</span>
+            </p>
+
+            <button
+              class="btn btn--primary contact-form__submit"
+              type="submit"
+              [class.is-loading]="status() === 'preparing'"
+              [class.is-ready]="status() === 'ready'"
+              [disabled]="status() === 'preparing'"
+            >
+              @if (status() === 'preparing') {
+                <span class="contact-form__spinner" aria-hidden="true"></span>
+                <span>Preparing your message...</span>
+              } @else if (status() === 'ready') {
+                <app-icon name="check" [size]="18" />
+                <span>Email draft ready</span>
+              } @else {
+                <span>Send Message</span>
+                <app-icon name="send" [size]="18" />
+              }
+            </button>
+          </div>
+        </form>
+
+        @if (status() === 'ready') {
+          <div #successPanel class="contact-form__success" role="status" aria-live="polite">
+            <span class="contact-form__success-icon" aria-hidden="true">
+              <app-icon name="check" [size]="20" />
+            </span>
+            <div class="contact-form__success-copy">
+              <strong>Your email draft is ready.</strong>
+              <p>
+                Nothing was sent or stored by this website. Review the message in your email app
+                and press send there. If nothing opened, use the button below.
+              </p>
+              <div class="contact-form__success-actions">
+                <a class="btn btn--primary btn--small" [href]="mailtoUrl()">
+                  <app-icon name="mail" [size]="15" />
+                  <span>Open email app</span>
+                </a>
+                <button class="btn btn--ghost btn--small" type="button" (click)="copyMessage()">
+                  <app-icon [name]="copyState() === 'copied' ? 'check' : 'copy'" [size]="15" />
+                  <span>{{ copyLabel() }}</span>
+                </button>
+                <button class="contact-form__reset" type="button" (click)="resetForm()">
+                  Compose another
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
