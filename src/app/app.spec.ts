@@ -159,7 +159,7 @@ describe('App', () => {
     expect(localStorage.getItem('hortmenghor-theme')).toBe('dark');
   });
 
-  it('should lazily create and toggle a looping romantic soundtrack', async () => {
+  it('should autoplay the romantic soundtrack on load and let the visitor pause it', async () => {
     const playSpy = vi
       .spyOn(HTMLMediaElement.prototype, 'play')
       .mockImplementation(function (this: HTMLMediaElement) {
@@ -175,24 +175,16 @@ describe('App', () => {
     try {
       const fixture = TestBed.createComponent(App);
       fixture.detectChanges();
+      await fixture.whenStable();
       const compiled = fixture.nativeElement as HTMLElement;
       const toggle = compiled.querySelector<HTMLButtonElement>('.music-toggle');
-
-      expect(toggle).toBeTruthy();
-      expect(toggle?.getAttribute('aria-pressed')).toBe('false');
-      expect(toggle?.getAttribute('aria-label')).toContain('Romantic');
-      expect(compiled.querySelector('.music-bars')).toBeNull();
-      expect(document.querySelector('audio[data-portfolio-music]')).toBeNull();
-
-      toggle?.click();
-      fixture.detectChanges();
-      await fixture.whenStable();
       const audio = document.querySelector<HTMLAudioElement>('audio[data-portfolio-music]');
 
       expect(playSpy).toHaveBeenCalledTimes(1);
       expect(audio?.getAttribute('src')).toBe('audio/romantic.mp3');
       expect(audio?.loop).toBe(true);
       expect(audio?.hidden).toBe(true);
+      expect(audio?.volume).toBeCloseTo(0.62);
       expect(toggle?.getAttribute('aria-pressed')).toBe('true');
       expect(toggle?.getAttribute('aria-label')).toContain('Pause');
       expect(toggle?.classList.contains('is-playing')).toBe(true);
@@ -205,9 +197,101 @@ describe('App', () => {
       expect(toggle?.getAttribute('aria-pressed')).toBe('false');
       expect(toggle?.classList.contains('is-playing')).toBe(false);
       expect(compiled.querySelector('.music-bars')).toBeNull();
-
-      TestBed.resetTestingModule();
     } finally {
+      TestBed.resetTestingModule();
+      playSpy.mockRestore();
+      pauseSpy.mockRestore();
+    }
+  });
+
+  it('should start playback on the first interaction when autoplay is blocked', async () => {
+    let allowPlay = false;
+    const playSpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockImplementation(function (this: HTMLMediaElement) {
+        if (!allowPlay) {
+          return Promise.reject(new DOMException('Autoplay is blocked', 'NotAllowedError'));
+        }
+        this.dispatchEvent(new Event('play'));
+        return Promise.resolve();
+      });
+
+    try {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const toggle = compiled.querySelector<HTMLButtonElement>('.music-toggle');
+
+      expect(playSpy).toHaveBeenCalledTimes(1);
+      expect(document.querySelector('audio[data-portfolio-music]')).toBeTruthy();
+      expect(toggle?.getAttribute('aria-pressed')).toBe('false');
+      expect(compiled.querySelector('.music-bars')).toBeNull();
+
+      allowPlay = true;
+      document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      await Promise.resolve();
+      await Promise.resolve();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(playSpy).toHaveBeenCalledTimes(2);
+      expect(toggle?.getAttribute('aria-pressed')).toBe('true');
+      expect(compiled.querySelectorAll('.music-bars span').length).toBe(3);
+
+      document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      await Promise.resolve();
+      expect(playSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      TestBed.resetTestingModule();
+      playSpy.mockRestore();
+    }
+  });
+
+  it('should play rather than pause when the music button is the first interaction', async () => {
+    let allowPlay = false;
+    const playSpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockImplementation(function (this: HTMLMediaElement) {
+        if (!allowPlay) {
+          return Promise.reject(new DOMException('Autoplay is blocked', 'NotAllowedError'));
+        }
+        this.dispatchEvent(new Event('play'));
+        return Promise.resolve();
+      });
+    const pauseSpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'pause')
+      .mockImplementation(function (this: HTMLMediaElement) {
+        this.dispatchEvent(new Event('pause'));
+      });
+
+    try {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const toggle = compiled.querySelector<HTMLButtonElement>('.music-toggle');
+
+      expect(toggle?.getAttribute('aria-pressed')).toBe('false');
+
+      allowPlay = true;
+      toggle?.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      toggle?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(playSpy).toHaveBeenCalledTimes(2);
+      expect(pauseSpy).not.toHaveBeenCalled();
+      expect(toggle?.getAttribute('aria-pressed')).toBe('true');
+      expect(compiled.querySelectorAll('.music-bars span').length).toBe(3);
+
+      document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      await Promise.resolve();
+      expect(playSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      TestBed.resetTestingModule();
       playSpy.mockRestore();
       pauseSpy.mockRestore();
     }

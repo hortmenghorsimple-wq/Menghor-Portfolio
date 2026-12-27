@@ -17,6 +17,7 @@ import { ServicesComponent } from './components/services/services';
 import { SkillsComponent } from './components/skills/skills';
 import { PROFILE } from './data/profile';
 import { LanguageService } from './i18n/language.service';
+import { MusicService } from './services/music.service';
 import { ThemeService } from './services/theme.service';
 import { prefersReducedMotion } from './utils/scroll';
 
@@ -43,9 +44,12 @@ export class App implements OnDestroy {
   readonly profile = PROFILE;
   readonly showLoader = signal(true);
 
+  private readonly music = inject(MusicService);
   private loaderTimer = 0;
 
   constructor() {
+    this.music.autoplay();
+
     afterNextRender(() => {
       if (prefersReducedMotion()) {
         this.showLoader.set(false);
