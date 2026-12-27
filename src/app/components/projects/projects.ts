@@ -4,14 +4,22 @@ import {
   ElementRef,
   ViewChild,
   computed,
+  inject,
   signal,
 } from '@angular/core';
 import { PROFILE } from '../../data/profile';
 import { PROJECTS } from '../../data/projects';
+import { LanguageService } from '../../i18n/language.service';
+import { LocalizedText } from '../../i18n/localized';
 import { Project } from '../../models/portfolio.models';
 import { scrollToSection } from '../../utils/scroll';
 import { IconComponent } from '../icon/icon';
 import { SectionHeadingComponent } from '../section-heading/section-heading';
+
+interface ProjectFilter {
+  readonly key: string;
+  readonly label?: LocalizedText;
+}
 
 @Component({
   selector: 'app-projects',
@@ -23,20 +31,23 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
 export class ProjectsComponent {
   @ViewChild('projectDialog') private dialogRef?: ElementRef<HTMLDialogElement>;
 
+  readonly i18n = inject(LanguageService);
   readonly profile = PROFILE;
   readonly projects = PROJECTS;
-  readonly filters: readonly string[] = [
-    'All',
-    ...Array.from(new Set(PROJECTS.map((project) => project.category))),
+  readonly filters: readonly ProjectFilter[] = [
+    { key: 'all' },
+    ...Array.from(
+      new Map(PROJECTS.map((project) => [project.category.en, project.category])).values(),
+    ).map((category) => ({ key: category.en, label: category })),
   ];
-  readonly activeFilter = signal<string>('All');
+  readonly activeFilter = signal<string>('all');
   readonly selectedProject = signal<Project | null>(null);
 
   readonly filteredProjects = computed<readonly Project[]>(() => {
     const filter = this.activeFilter();
-    return filter === 'All'
+    return filter === 'all'
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === filter);
+      : PROJECTS.filter((project) => project.category.en === filter);
   });
 
   private lastTrigger: HTMLElement | null = null;
@@ -45,6 +56,10 @@ export class ProjectsComponent {
     if (this.activeFilter() !== filter) {
       this.activeFilter.set(filter);
     }
+  }
+
+  filterLabel(filter: ProjectFilter): string {
+    return filter.label ? this.i18n.tr(filter.label) : this.i18n.t('projects.all');
   }
 
   openProject(project: Project, trigger?: EventTarget | null): void {
@@ -111,7 +126,7 @@ export class ProjectsComponent {
   githubUrl(project: Project): string {
     return (
       project.repoUrl ||
-      this.profile.socials.find((social) => social.label === 'GitHub')?.url ||
+      this.profile.socials.find((social) => social.label.en === 'GitHub')?.url ||
       'https://github.com/'
     );
   }
@@ -134,6 +149,12 @@ export class ProjectsComponent {
   }
 
   linkLabel(project: Project): string {
-    return project.linkLabel?.trim() || 'View Project';
+    if (typeof project.linkLabel === 'string' && project.linkLabel.trim()) {
+      return project.linkLabel.trim();
+    }
+    if (project.linkLabel) {
+      return this.i18n.tr(project.linkLabel);
+    }
+    return this.i18n.t('projects.viewProject');
   }
 }

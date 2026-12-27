@@ -11,6 +11,7 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PROFILE } from '../../data/profile';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { LanguageService } from '../../i18n/language.service';
 import { prefersReducedMotion } from '../../utils/scroll';
 import { IconComponent } from '../icon/icon';
 import { SectionHeadingComponent } from '../section-heading/section-heading';
@@ -29,6 +30,7 @@ export class ContactComponent implements OnDestroy {
   private readonly formBuilder = inject(FormBuilder);
   private readonly successPanel = viewChild<ElementRef<HTMLElement>>('successPanel');
 
+  readonly i18n = inject(LanguageService);
   readonly profile = PROFILE;
   readonly submitted = signal(false);
   readonly status = signal<SubmitStatus>('idle');
@@ -38,11 +40,11 @@ export class ContactComponent implements OnDestroy {
   readonly copyLabel = computed(() => {
     switch (this.copyState()) {
       case 'copied':
-        return 'Copied!';
+        return this.i18n.t('contact.copied');
       case 'failed':
-        return 'Copy unavailable';
+        return this.i18n.t('contact.copyFailed');
       default:
-        return 'Copy message';
+        return this.i18n.t('contact.copy');
     }
   });
 
@@ -96,13 +98,13 @@ export class ContactComponent implements OnDestroy {
   get nameError(): string {
     const control = this.fullNameControl;
     if (control.hasError('required')) {
-      return 'Please enter your full name.';
+      return this.i18n.t('contact.nameRequired');
     }
     if (control.hasError('minlength')) {
-      return 'Your name should be at least 2 characters.';
+      return this.i18n.t('contact.nameMin');
     }
     if (control.hasError('maxlength')) {
-      return 'Please keep your name under 60 characters.';
+      return this.i18n.t('contact.nameMax');
     }
     return '';
   }
@@ -110,13 +112,13 @@ export class ContactComponent implements OnDestroy {
   get emailError(): string {
     const control = this.emailControl;
     if (control.hasError('required')) {
-      return 'Please enter your email address.';
+      return this.i18n.t('contact.emailRequired');
     }
     if (control.hasError('email')) {
-      return 'That email address does not look quite right.';
+      return this.i18n.t('contact.emailInvalid');
     }
     if (control.hasError('maxlength')) {
-      return 'Please use an email address under 120 characters.';
+      return this.i18n.t('contact.emailMax');
     }
     return '';
   }
@@ -124,13 +126,13 @@ export class ContactComponent implements OnDestroy {
   get subjectError(): string {
     const control = this.subjectControl;
     if (control.hasError('required')) {
-      return 'Please add a subject.';
+      return this.i18n.t('contact.subjectRequired');
     }
     if (control.hasError('minlength')) {
-      return 'Please use at least 3 characters for the subject.';
+      return this.i18n.t('contact.subjectMin');
     }
     if (control.hasError('maxlength')) {
-      return 'Please keep the subject under 100 characters.';
+      return this.i18n.t('contact.subjectMax');
     }
     return '';
   }
@@ -138,13 +140,13 @@ export class ContactComponent implements OnDestroy {
   get messageError(): string {
     const control = this.messageControl;
     if (control.hasError('required')) {
-      return 'Please tell me a little about your idea or question.';
+      return this.i18n.t('contact.messageRequired');
     }
     if (control.hasError('minlength')) {
-      return 'Please add a little more detail — at least 10 characters.';
+      return this.i18n.t('contact.messageMin');
     }
     if (control.hasError('maxlength')) {
-      return 'Please keep your message under 1,000 characters.';
+      return this.i18n.t('contact.messageMax');
     }
     return '';
   }

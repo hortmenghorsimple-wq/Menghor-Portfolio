@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  computed,
   inject,
 } from '@angular/core';
 import { PROFILE } from '../../data/profile';
+import { LanguageService } from '../../i18n/language.service';
 import { prefersReducedMotion, scrollToSection } from '../../utils/scroll';
 import { IconComponent } from '../icon/icon';
 
@@ -26,7 +28,9 @@ interface HeroParticle {
 export class HeroComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  readonly i18n = inject(LanguageService);
   readonly profile = PROFILE;
+  readonly roles = computed(() => this.i18n.list(this.profile.roles));
   readonly particles: readonly HeroParticle[] = [
     { x: 8, y: 22, size: 3, delay: 0, duration: 9 },
     { x: 17, y: 66, size: 2, delay: 1.4, duration: 11 },

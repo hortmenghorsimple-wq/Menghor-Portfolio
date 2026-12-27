@@ -9,28 +9,30 @@
         <figure class="about__portrait">
           <img
             [src]="profile.about.image"
-            [alt]="profile.about.imageAlt"
+            [alt]="i18n.tr(profile.about.imageAlt)"
             width="1086"
             height="1448"
             loading="lazy"
             decoding="async"
           />
-          <figcaption class="sr-only">{{ profile.name }}, {{ profile.role }}</figcaption>
+          <figcaption class="sr-only">
+            {{ i18n.format('about.caption', { name: profile.name, role: i18n.tr(profile.role) }) }}
+          </figcaption>
         </figure>
 
         <div class="about__badge about__badge--top" aria-hidden="true">
           <span class="about__badge-icon"><app-icon name="code" [size]="17" /></span>
           <span class="about__badge-copy">
-            <strong>Clean code</strong>
-            <small>Built to last</small>
+            <strong>{{ i18n.t('about.badgeClean') }}</strong>
+            <small>{{ i18n.t('about.badgeCleanSub') }}</small>
           </span>
         </div>
 
         <div class="about__badge about__badge--bottom" aria-hidden="true">
           <span class="about__badge-dot"></span>
           <span class="about__badge-copy">
-            <strong>Open to work</strong>
-            <small>Internships · Freelance</small>
+            <strong>{{ i18n.t('about.badgeOpen') }}</strong>
+            <small>{{ i18n.t('about.badgeOpenSub') }}</small>
           </span>
         </div>
 
@@ -42,15 +44,15 @@
       <div class="about__content" appReveal revealFrom="right" [revealDelay]="120">
         <span class="kicker">
           <span class="kicker__line" aria-hidden="true"></span>
-          About me
+          {{ i18n.t('about.eyebrow') }}
         </span>
 
         <h2 id="about-title" class="about__title">
-          Turning curiosity into
-          <span class="gradient-text">crafted products.</span>
+          {{ i18n.t('about.title') }}
+          <span class="gradient-text">{{ i18n.t('about.accent') }}</span>
         </h2>
 
-        <p class="about__lead">{{ profile.about.lead }}</p>
+        <p class="about__lead">{{ i18n.tr(profile.about.lead) }}</p>
 
         <div class="about__chapters">
           <article class="about__chapter">
@@ -58,8 +60,8 @@
               <app-icon name="terminal" [size]="19" />
             </span>
             <div>
-              <h3>My coding journey</h3>
-              <p>{{ profile.about.story }}</p>
+              <h3>{{ i18n.t('about.journey') }}</h3>
+              <p>{{ i18n.tr(profile.about.story) }}</p>
             </div>
           </article>
 
@@ -68,8 +70,8 @@
               <app-icon name="heart" [size]="19" />
             </span>
             <div>
-              <h3>What drives me</h3>
-              <p>{{ profile.about.passion }}</p>
+              <h3>{{ i18n.t('about.drives') }}</h3>
+              <p>{{ i18n.tr(profile.about.passion) }}</p>
             </div>
           </article>
 
@@ -78,14 +80,14 @@
               <app-icon name="target" [size]="19" />
             </span>
             <div>
-              <h3>Where I'm headed</h3>
-              <p>{{ profile.about.goal }}</p>
+              <h3>{{ i18n.t('about.headed') }}</h3>
+              <p>{{ i18n.tr(profile.about.goal) }}</p>
             </div>
           </article>
         </div>
 
-        <ul class="about__highlights" aria-label="Working principles">
-          @for (highlight of profile.about.highlights; track highlight) {
+        <ul class="about__highlights" [attr.aria-label]="i18n.t('about.principlesAria')">
+          @for (highlight of i18n.list(profile.about.highlights); track $index) {
             <li>
               <span class="about__check" aria-hidden="true"><app-icon name="check" [size]="12" /></span>
               {{ highlight }}
@@ -100,25 +102,25 @@
             [attr.download]="profile.resumeFileName"
           >
             <app-icon name="download" [size]="18" />
-            <span>Download CV</span>
+            <span>{{ i18n.t('about.downloadCv') }}</span>
           </a>
           <a class="btn btn--ghost" href="#contact" (click)="scrollTo($event, 'contact')">
-            <span>Let's connect</span>
+            <span>{{ i18n.t('about.connect') }}</span>
             <app-icon name="arrow-right" [size]="18" />
           </a>
         </div>
       </div>
     </div>
 
-    <div class="about__stats" appReveal [revealDelay]="80" aria-label="Portfolio statistics">
-      @for (stat of profile.stats; track stat.label; let i = $index) {
+    <div class="about__stats" appReveal [revealDelay]="80" [attr.aria-label]="i18n.t('about.statsAria')">
+      @for (stat of profile.stats; track $index; let i = $index) {
         <div class="about__stat" [appReveal]="i * 90 + 100">
           <span class="about__stat-value" aria-hidden="true">
             <span [appCountUp]="stat.value" [countDuration]="1100 + i * 150">{{ stat.value }}</span>
             <span class="about__stat-suffix">{{ stat.suffix }}</span>
           </span>
-          <span class="sr-only">{{ stat.value }}{{ stat.suffix }} {{ stat.label }}</span>
-          <span class="about__stat-label" aria-hidden="true">{{ stat.label }}</span>
+          <span class="sr-only">{{ stat.value }}{{ stat.suffix }} {{ i18n.tr(stat.label) }}</span>
+          <span class="about__stat-label" aria-hidden="true">{{ i18n.tr(stat.label) }}</span>
         </div>
       }
     </div>

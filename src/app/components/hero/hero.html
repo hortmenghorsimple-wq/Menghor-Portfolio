@@ -31,23 +31,23 @@
     <div class="hero__content">
       <div class="hero__badge hero-anim hero-anim--1">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>{{ profile.availability }}</span>
+        <span>{{ i18n.tr(profile.availability) }}</span>
         <span class="hero__badge-sep" aria-hidden="true"></span>
-        <span class="hero__badge-location">Remote</span>
+        <span class="hero__badge-location">{{ i18n.t('hero.remote') }}</span>
       </div>
 
       <h1 id="hero-title" class="hero__title">
         <span class="hero__line">
-          <span class="hero__line-inner" style="--enter-delay: 640ms">Building</span>
+          <span class="hero__line-inner" style="--enter-delay: 640ms">{{ i18n.t('hero.line1') }}</span>
         </span>
         <span class="hero__line">
           <span class="hero__line-inner hero__line-inner--gradient" style="--enter-delay: 750ms">
-            Digital Experiences
+            {{ i18n.t('hero.line2') }}
           </span>
         </span>
         <span class="hero__line">
           <span class="hero__line-inner" style="--enter-delay: 860ms">
-            That Matter<span class="hero__period">.</span>
+            {{ i18n.t('hero.line3') }}<span class="hero__period">{{ i18n.t('hero.period') }}</span>
           </span>
         </span>
       </h1>
@@ -56,35 +56,35 @@
         <span class="hero__role-prefix" aria-hidden="true">&gt;_</span>
         <span
           class="typed-roles"
-          [attr.aria-label]="'Roles: ' + profile.roles.join(', ')"
+          [attr.aria-label]="i18n.format('hero.rolesAria', { roles: roles().join(', ') })"
         >
-          @for (role of profile.roles; track role; let i = $index) {
+          @for (role of roles(); track $index; let i = $index) {
             <span
               class="typed-role"
               aria-hidden="true"
               [style.--chars]="role.length + 'ch'"
-              [style.--delay]="i * (18 / profile.roles.length) + 's'"
+              [style.--delay]="i * (18 / roles().length) + 's'"
             >{{ role }}</span>
           }
         </span>
       </div>
 
-      <p class="hero__subtitle hero-anim hero-anim--3">{{ profile.heroSubtitle }}</p>
+      <p class="hero__subtitle hero-anim hero-anim--3">{{ i18n.tr(profile.heroSubtitle) }}</p>
 
       <div class="hero__actions hero-anim hero-anim--4">
         <a class="btn btn--primary" href="#projects" (click)="scrollTo($event, 'projects')">
-          <span>Explore My Work</span>
+          <span>{{ i18n.t('hero.explore') }}</span>
           <app-icon name="arrow-right" [size]="18" />
         </a>
         <a class="btn btn--ghost" href="#contact" (click)="scrollTo($event, 'contact')">
           <app-icon name="mail" [size]="18" />
-          <span>Contact Me</span>
+          <span>{{ i18n.t('hero.contact') }}</span>
         </a>
       </div>
 
       <div class="hero__tech hero-anim hero-anim--5">
-        <span class="hero__tech-label">Building with</span>
-        <ul class="hero__tech-list" aria-label="Core technologies">
+        <span class="hero__tech-label">{{ i18n.t('hero.buildingWith') }}</span>
+        <ul class="hero__tech-list" [attr.aria-label]="i18n.t('hero.coreTechAria')">
           <li>Angular</li>
           <li>TypeScript</li>
           <li>Laravel</li>
@@ -93,7 +93,7 @@
       </div>
     </div>
 
-    <div class="hero__visual" aria-label="Developer workspace illustration">
+    <div class="hero__visual" [attr.aria-label]="i18n.t('hero.visualAria')">
       <div class="hero__visual-glow" aria-hidden="true"></div>
       <div class="hero__orbit hero__orbit--one" aria-hidden="true"></div>
       <div class="hero__orbit hero__orbit--two" aria-hidden="true"></div>
@@ -101,7 +101,7 @@
       <div class="hero__illustration">
         <img
           src="images/developer-illustration.svg"
-          alt="Illustration of a developer working at a glowing code workstation"
+          [alt]="i18n.t('hero.illustrationAlt')"
           width="720"
           height="720"
           fetchpriority="high"
@@ -124,8 +124,8 @@
       <div class="float-card float-card--metric" aria-hidden="true">
         <span class="float-card__icon"><app-icon name="zap" [size]="17" /></span>
         <div>
-          <strong>Pixel-perfect</strong>
-          <span>Performance first</span>
+          <strong>{{ i18n.t('hero.metricTitle') }}</strong>
+          <span>{{ i18n.t('hero.metricSub') }}</span>
         </div>
       </div>
 
@@ -140,8 +140,8 @@
     </div>
   </div>
 
-  <a class="scroll-indicator" href="#about" aria-label="Scroll down to the About section" (click)="scrollTo($event, 'about')">
+  <a class="scroll-indicator" href="#about" [attr.aria-label]="i18n.t('hero.scrollAria')" (click)="scrollTo($event, 'about')">
     <span class="scroll-indicator__mouse" aria-hidden="true"><span></span></span>
-    <span class="scroll-indicator__label">Scroll to explore</span>
+    <span class="scroll-indicator__label">{{ i18n.t('hero.scrollLabel') }}</span>
   </a>
 </section>

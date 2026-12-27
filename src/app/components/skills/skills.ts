@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SKILL_CATEGORIES } from '../../data/skills';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { LanguageService } from '../../i18n/language.service';
 import { IconComponent } from '../icon/icon';
 import { SectionHeadingComponent } from '../section-heading/section-heading';
 
@@ -12,6 +13,7 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent {
+  readonly i18n = inject(LanguageService);
   readonly categories = SKILL_CATEGORIES;
 
   padCount(value: number): string {

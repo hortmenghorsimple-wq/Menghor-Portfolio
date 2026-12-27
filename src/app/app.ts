@@ -3,6 +3,7 @@ import {
   Component,
   OnDestroy,
   afterNextRender,
+  inject,
   signal,
 } from '@angular/core';
 import { AboutComponent } from './components/about/about';
@@ -15,6 +16,8 @@ import { ProjectsComponent } from './components/projects/projects';
 import { ServicesComponent } from './components/services/services';
 import { SkillsComponent } from './components/skills/skills';
 import { PROFILE } from './data/profile';
+import { LanguageService } from './i18n/language.service';
+import { ThemeService } from './services/theme.service';
 import { prefersReducedMotion } from './utils/scroll';
 
 @Component({
@@ -35,6 +38,8 @@ import { prefersReducedMotion } from './utils/scroll';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App implements OnDestroy {
+  readonly theme = inject(ThemeService);
+  readonly i18n = inject(LanguageService);
   readonly profile = PROFILE;
   readonly showLoader = signal(true);
 

@@ -4,10 +4,10 @@
   <div class="container">
     <app-section-heading
       headingId="services-title"
-      eyebrow="What I can do"
-      title="Ideas shaped into"
-      accent="digital reality."
-      description="From the first sketch to the final interaction, I build thoughtful web experiences that look refined, feel fast, and solve real problems."
+      [eyebrow]="i18n.t('services.eyebrow')"
+      [title]="i18n.t('services.title')"
+      [accent]="i18n.t('services.accent')"
+      [description]="i18n.t('services.description')"
     />
 
     <div class="services__grid">
@@ -23,11 +23,11 @@
               <span class="service-card__number" aria-hidden="true">{{ service.number }}</span>
             </div>
 
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.description }}</p>
+            <h3>{{ i18n.tr(service.title) }}</h3>
+            <p>{{ i18n.tr(service.description) }}</p>
 
             <ul class="service-card__features">
-              @for (feature of service.features; track feature) {
+              @for (feature of i18n.list(service.features); track $index) {
                 <li>
                   <span class="service-card__check" aria-hidden="true">
                     <app-icon name="check" [size]="11" />
@@ -38,7 +38,7 @@
             </ul>
 
             <a class="service-card__link" href="#contact" (click)="scrollTo($event, 'contact')">
-              <span>Discuss this service</span>
+              <span>{{ i18n.t('services.discuss') }}</span>
               <app-icon name="arrow-up-right" [size]="16" />
             </a>
           </article>
@@ -48,11 +48,11 @@
 
     <div class="services__cta glass" appReveal [revealDelay]="120">
       <div class="services__cta-copy">
-        <span class="kicker">Have something in mind?</span>
-        <h3>Let's turn your next idea into something people love to use.</h3>
+        <span class="kicker">{{ i18n.t('services.ctaKicker') }}</span>
+        <h3>{{ i18n.t('services.ctaTitle') }}</h3>
       </div>
       <a class="btn btn--primary" href="#contact" (click)="scrollTo($event, 'contact')">
-        <span>Start a project</span>
+        <span>{{ i18n.t('services.startProject') }}</span>
         <app-icon name="arrow-right" [size]="18" />
       </a>
     </div>

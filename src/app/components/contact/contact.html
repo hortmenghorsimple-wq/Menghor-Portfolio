@@ -5,10 +5,10 @@
   <div class="container">
     <app-section-heading
       headingId="contact-title"
-      eyebrow="Let's connect"
-      title="Have an idea worth"
-      accent="building?"
-      description="Tell me a little about it. Whether you're looking for a developer for your team, a partner for your next product, or simply want to say hello — I'd love to hear from you."
+      [eyebrow]="i18n.t('contact.eyebrow')"
+      [title]="i18n.t('contact.title')"
+      [accent]="i18n.t('contact.accent')"
+      [description]="i18n.t('contact.description')"
     />
 
     <div class="contact__grid">
@@ -16,17 +16,17 @@
         <div class="contact__pitch">
           <span class="contact__availability">
             <span class="contact__availability-dot" aria-hidden="true"></span>
-            {{ profile.availability }}
+            {{ i18n.tr(profile.availability) }}
           </span>
-          <h3>Let's create something <span class="gradient-text">people love to use.</span></h3>
-          <p>
-            I'm always excited to learn, collaborate, and take on thoughtful projects. Pick the
-            channel that works best for you, or use the form to start an email draft.
-          </p>
+          <h3>
+            {{ i18n.t('contact.pitchTitle') }}
+            <span class="gradient-text">{{ i18n.t('contact.pitchAccent') }}</span>
+          </h3>
+          <p>{{ i18n.t('contact.pitchText') }}</p>
         </div>
 
-        <div class="contact__channels" aria-label="Contact channels">
-          @for (social of profile.socials; track social.label) {
+        <div class="contact__channels" [attr.aria-label]="i18n.t('contact.channelsAria')">
+          @for (social of profile.socials; track social.url) {
             <a
               class="contact-channel"
               [href]="social.url"
@@ -37,7 +37,7 @@
                 <app-icon [name]="social.icon" [size]="19" />
               </span>
               <span class="contact-channel__copy">
-                <small>{{ social.label }}</small>
+                <small>{{ i18n.tr(social.label) }}</small>
                 <strong>{{ social.handle }}</strong>
               </span>
               <span class="contact-channel__arrow" aria-hidden="true">
@@ -48,16 +48,15 @@
         </div>
 
         <div class="contact__meta">
-          <span><app-icon name="globe" [size]="15" /> {{ profile.location }}</span>
-          <span><app-icon name="clock" [size]="15" /> Flexible across time zones</span>
+          <span><app-icon name="globe" [size]="15" /> {{ i18n.tr(profile.location) }}</span>
+          <span><app-icon name="clock" [size]="15" /> {{ i18n.t('contact.timezone') }}</span>
         </div>
 
         <div class="contact__note">
           <app-icon name="sparkles" [size]="18" />
           <p>
-            <strong>Frontend-only contact form.</strong>
-            Submitting opens your email app with a pre-filled draft. No data is sent, stored, or
-            processed by this website.
+            <strong>{{ i18n.t('contact.noteStrong') }}</strong>
+            {{ i18n.t('contact.noteText') }}
           </p>
         </div>
       </div>
@@ -65,12 +64,12 @@
       <div class="contact-form-card" appReveal revealFrom="right" [revealDelay]="120">
         <div class="contact-form-card__head">
           <div>
-            <span class="kicker">Send a message</span>
-            <h3>Start a conversation</h3>
+            <span class="kicker">{{ i18n.t('contact.formKicker') }}</span>
+            <h3>{{ i18n.t('contact.formTitle') }}</h3>
           </div>
           <span class="contact-form-card__badge">
             <span aria-hidden="true"></span>
-            Open to messages
+            {{ i18n.t('contact.formBadge') }}
           </span>
         </div>
 
@@ -95,7 +94,7 @@
                   [attr.aria-invalid]="showNameError"
                   [attr.aria-describedby]="showNameError ? 'contact-name-error' : null"
                 />
-                <label class="field__label" for="contact-full-name">Full Name</label>
+                <label class="field__label" for="contact-full-name">{{ i18n.t('contact.fullName') }}</label>
                 @if (showNameError) {
                   <span class="field__status field__status--error" aria-hidden="true">!</span>
                 } @else if (fullNameControl.valid && fullNameControl.touched) {
@@ -132,7 +131,7 @@
                   [attr.aria-invalid]="showEmailError"
                   [attr.aria-describedby]="showEmailError ? 'contact-email-error' : null"
                 />
-                <label class="field__label" for="contact-email">Email Address</label>
+                <label class="field__label" for="contact-email">{{ i18n.t('contact.email') }}</label>
                 @if (showEmailError) {
                   <span class="field__status field__status--error" aria-hidden="true">!</span>
                 } @else if (emailControl.valid && emailControl.touched) {
@@ -169,7 +168,7 @@
                 [attr.aria-invalid]="showSubjectError"
                 [attr.aria-describedby]="showSubjectError ? 'contact-subject-error' : null"
               />
-              <label class="field__label" for="contact-subject">Subject</label>
+              <label class="field__label" for="contact-subject">{{ i18n.t('contact.subject') }}</label>
               @if (showSubjectError) {
                 <span class="field__status field__status--error" aria-hidden="true">!</span>
               } @else if (subjectControl.valid && subjectControl.touched) {
@@ -204,7 +203,7 @@
                 [attr.aria-invalid]="showMessageError"
                 [attr.aria-describedby]="showMessageError ? 'contact-message-error' : null"
               ></textarea>
-              <label class="field__label" for="contact-message">Your Message</label>
+              <label class="field__label" for="contact-message">{{ i18n.t('contact.message') }}</label>
             </div>
             <div class="field__meta">
               @if (showMessageError) {
@@ -228,7 +227,7 @@
           <div class="contact-form__footer">
             <p class="contact-form__hint">
               <app-icon name="mail" [size]="15" />
-              <span>Opens your email app — nothing is sent from this site.</span>
+              <span>{{ i18n.t('contact.hint') }}</span>
             </p>
 
             <button
@@ -240,12 +239,12 @@
             >
               @if (status() === 'preparing') {
                 <span class="contact-form__spinner" aria-hidden="true"></span>
-                <span>Preparing your message...</span>
+                <span>{{ i18n.t('contact.preparing') }}</span>
               } @else if (status() === 'ready') {
                 <app-icon name="check" [size]="18" />
-                <span>Email draft ready</span>
+                <span>{{ i18n.t('contact.ready') }}</span>
               } @else {
-                <span>Send Message</span>
+                <span>{{ i18n.t('contact.send') }}</span>
                 <app-icon name="send" [size]="18" />
               }
             </button>
@@ -258,22 +257,19 @@
               <app-icon name="check" [size]="20" />
             </span>
             <div class="contact-form__success-copy">
-              <strong>Your email draft is ready.</strong>
-              <p>
-                Nothing was sent or stored by this website. Review the message in your email app
-                and press send there. If nothing opened, use the button below.
-              </p>
+              <strong>{{ i18n.t('contact.successTitle') }}</strong>
+              <p>{{ i18n.t('contact.successText') }}</p>
               <div class="contact-form__success-actions">
                 <a class="btn btn--primary btn--small" [href]="mailtoUrl()">
                   <app-icon name="mail" [size]="15" />
-                  <span>Open email app</span>
+                  <span>{{ i18n.t('contact.openEmailApp') }}</span>
                 </a>
                 <button class="btn btn--ghost btn--small" type="button" (click)="copyMessage()">
                   <app-icon [name]="copyState() === 'copied' ? 'check' : 'copy'" [size]="15" />
                   <span>{{ copyLabel() }}</span>
                 </button>
                 <button class="contact-form__reset" type="button" (click)="resetForm()">
-                  Compose another
+                  {{ i18n.t('contact.composeAnother') }}
                 </button>
               </div>
             </div>

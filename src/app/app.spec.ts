@@ -1,10 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { App } from './app';
 import { PROJECTS } from './data/projects';
 import { Project } from './models/portfolio.models';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.removeItem('hortmenghor-lang');
+    localStorage.removeItem('hortmenghor-theme');
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.lang = 'en';
+
     await TestBed.configureTestingModule({
       imports: [App],
     }).compileComponents();
@@ -109,5 +115,136 @@ describe('App', () => {
     expect(compiled.querySelector('#contact-full-name')?.getAttribute('aria-invalid')).toBe('true');
     expect(compiled.querySelector('#contact-email')?.getAttribute('aria-invalid')).toBe('true');
     expect(compiled.querySelector('.contact-form__success')).toBeNull();
+  });
+
+  it('should list GitHub, Telegram, and email contact channels without LinkedIn', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const channels = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.contact-channel')).map(
+      (link) => ({
+        href: link.getAttribute('href'),
+        label: link.querySelector('small')?.textContent?.trim(),
+      }),
+    );
+
+    expect(channels).toEqual([
+      { href: 'https://github.com/hortmenghorsimple-wq', label: 'GitHub' },
+      { href: 'https://t.me/hortmenghor', label: 'Telegram' },
+      { href: 'mailto:hortmenghorsimple@gmail.com', label: 'Email' },
+    ]);
+    expect(compiled.textContent).not.toContain('LinkedIn');
+  });
+
+  it('should switch between dark and light themes and persist the choice', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const toggle = compiled.querySelector<HTMLButtonElement>('.theme-toggle');
+
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(toggle?.getAttribute('aria-label')).toBe('Switch to light theme');
+
+    toggle?.click();
+    fixture.detectChanges();
+
+    expect(document.documentElement.dataset['theme']).toBe('light');
+    expect(localStorage.getItem('hortmenghor-theme')).toBe('light');
+    expect(toggle?.getAttribute('aria-label')).toBe('Switch to dark theme');
+
+    toggle?.click();
+    fixture.detectChanges();
+
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(localStorage.getItem('hortmenghor-theme')).toBe('dark');
+  });
+
+  it('should lazily create and toggle a looping romantic soundtrack', async () => {
+    const playSpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockImplementation(function (this: HTMLMediaElement) {
+        this.dispatchEvent(new Event('play'));
+        return Promise.resolve();
+      });
+    const pauseSpy = vi
+      .spyOn(HTMLMediaElement.prototype, 'pause')
+      .mockImplementation(function (this: HTMLMediaElement) {
+        this.dispatchEvent(new Event('pause'));
+      });
+
+    try {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const toggle = compiled.querySelector<HTMLButtonElement>('.music-toggle');
+
+      expect(toggle).toBeTruthy();
+      expect(toggle?.getAttribute('aria-pressed')).toBe('false');
+      expect(toggle?.getAttribute('aria-label')).toContain('Romantic');
+      expect(compiled.querySelector('.music-bars')).toBeNull();
+      expect(document.querySelector('audio[data-portfolio-music]')).toBeNull();
+
+      toggle?.click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const audio = document.querySelector<HTMLAudioElement>('audio[data-portfolio-music]');
+
+      expect(playSpy).toHaveBeenCalledTimes(1);
+      expect(audio?.getAttribute('src')).toBe('audio/romantic.mp3');
+      expect(audio?.loop).toBe(true);
+      expect(audio?.hidden).toBe(true);
+      expect(toggle?.getAttribute('aria-pressed')).toBe('true');
+      expect(toggle?.getAttribute('aria-label')).toContain('Pause');
+      expect(toggle?.classList.contains('is-playing')).toBe(true);
+      expect(compiled.querySelectorAll('.music-bars span').length).toBe(3);
+
+      toggle?.click();
+      fixture.detectChanges();
+
+      expect(pauseSpy).toHaveBeenCalledTimes(1);
+      expect(toggle?.getAttribute('aria-pressed')).toBe('false');
+      expect(toggle?.classList.contains('is-playing')).toBe(false);
+      expect(compiled.querySelector('.music-bars')).toBeNull();
+
+      TestBed.resetTestingModule();
+    } finally {
+      playSpy.mockRestore();
+      pauseSpy.mockRestore();
+    }
+  });
+
+  it('should switch between English and Khmer and translate the page', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const toggle = compiled.querySelector<HTMLButtonElement>('.lang-toggle');
+
+    expect(document.documentElement.lang).toBe('en');
+    expect(compiled.querySelector('.hero__title')?.textContent).toContain('Building');
+    expect(compiled.querySelector('.project-card h3')?.textContent).toContain(
+      'E-commerce Management System',
+    );
+    expect(toggle?.textContent).toContain('ខ្មែរ');
+
+    toggle?.click();
+    fixture.detectChanges();
+
+    expect(document.documentElement.lang).toBe('km');
+    expect(localStorage.getItem('hortmenghor-lang')).toBe('km');
+    expect(compiled.querySelector('.hero__title')?.textContent).toContain('បង្កើត');
+    expect(compiled.querySelector('.nav-link')?.textContent?.trim()).toBe('ទំព័រដើម');
+    expect(compiled.querySelector('.project-card h3')?.textContent).toContain('ប្រព័ន្ធគ្រប់គ្រង');
+    expect(compiled.querySelector('.projects__filter')?.textContent?.trim()).toBe('ទាំងអស់');
+    expect(toggle?.textContent).toContain('EN');
+    expect(compiled.querySelector('.music-toggle')?.getAttribute('aria-label')).toContain('ចាក់');
+
+    toggle?.click();
+    fixture.detectChanges();
+
+    expect(document.documentElement.lang).toBe('en');
+    expect(compiled.querySelector('.nav-link')?.textContent?.trim()).toBe('Home');
+    expect(compiled.querySelector('.project-card h3')?.textContent).toContain(
+      'E-commerce Management System',
+    );
   });
 });

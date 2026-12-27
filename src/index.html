@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <title>HortMenghor — Full-Stack Developer</title>
@@ -10,7 +10,23 @@
     name="description"
     content="Portfolio of HortMenghor, a full-stack developer building modern, scalable, and beautiful web applications with Angular, TypeScript, Laravel, and MySQL."
   >
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        if (localStorage.getItem('hortmenghor-theme') === 'light') {
+          root.setAttribute('data-theme', 'light');
+          root.style.colorScheme = 'light';
+        }
+        if (localStorage.getItem('hortmenghor-lang') === 'km') {
+          root.setAttribute('lang', 'km');
+        }
+      } catch (error) {
+        /* Storage can be blocked in some privacy modes. */
+      }
+    })();
+  </script>
   <meta property="og:title" content="HortMenghor — Full-Stack Developer">
   <meta
     property="og:description"
@@ -21,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   >
 </head>

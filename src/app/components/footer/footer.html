@@ -1,4 +1,4 @@
-<footer class="footer" aria-label="Site footer">
+<footer class="footer" [attr.aria-label]="i18n.t('footer.aria')">
   <div class="footer__glow" aria-hidden="true"></div>
 
   <div class="container">
@@ -7,7 +7,7 @@
         <a
           class="footer__logo"
           href="#home"
-          [attr.aria-label]="profile.name + ' — back to top'"
+          [attr.aria-label]="i18n.format('footer.backToTopAria', { name: profile.name })"
           (click)="navigate($event, 'home')"
         >
           <span class="footer__mark" aria-hidden="true">{{ profile.initials }}</span>
@@ -15,61 +15,63 @@
             {{ profile.brand.split('.')[0] }}<span>.{{ profile.brand.split('.')[1] }}</span>
           </span>
         </a>
-        <p>
-          Building thoughtful digital experiences with clean code, strong design, and a lot of
-          curiosity.
-        </p>
+        <p>{{ i18n.t('footer.blurb') }}</p>
 
-        <div class="footer__socials" aria-label="Social links">
-          @for (social of profile.socials; track social.label) {
+        <div class="footer__socials" [attr.aria-label]="i18n.t('footer.socialsAria')">
+          @for (social of profile.socials; track social.url) {
             <a
               class="footer__social"
               [href]="social.url"
               [attr.target]="social.url.startsWith('http') ? '_blank' : null"
               [attr.rel]="social.url.startsWith('http') ? 'noopener noreferrer' : null"
-              [attr.aria-label]="social.label + ' — ' + social.handle"
+              [attr.aria-label]="
+                i18n.format('footer.socialAria', {
+                  label: i18n.tr(social.label),
+                  handle: social.handle,
+                })
+              "
             >
               <app-icon [name]="social.icon" [size]="15" />
-              <span>{{ social.label }}</span>
+              <span>{{ i18n.tr(social.label) }}</span>
             </a>
           }
         </div>
       </div>
 
-      <nav class="footer__nav" aria-label="Footer navigation">
-        <h3>Explore</h3>
+      <nav class="footer__nav" [attr.aria-label]="i18n.t('footer.navAria')">
+        <h3>{{ i18n.t('footer.explore') }}</h3>
         <ul>
           @for (item of navItems; track item.id) {
             <li>
-              <a [href]="'#' + item.id" (click)="navigate($event, item.id)">{{ item.label }}</a>
+              <a [href]="'#' + item.id" (click)="navigate($event, item.id)">{{ i18n.tr(item.label) }}</a>
             </li>
           }
         </ul>
       </nav>
 
       <div class="footer__contact">
-        <h3>Get in touch</h3>
+        <h3>{{ i18n.t('footer.getInTouch') }}</h3>
         <a class="footer__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
         <span class="footer__location">
           <app-icon name="map-pin" [size]="15" />
-          {{ profile.location }}
+          {{ i18n.tr(profile.location) }}
         </span>
 
         <button class="footer__top-btn" type="button" (click)="scrollToTop($event)">
           <span class="footer__top-icon" aria-hidden="true">
             <app-icon name="arrow-up" [size]="18" />
           </span>
-          <span>Back to top</span>
+          <span>{{ i18n.t('footer.backToTop') }}</span>
         </button>
       </div>
     </div>
 
     <div class="footer__bottom">
-      <p>&copy; {{ year }} {{ profile.name }}. All rights reserved.</p>
+      <p>{{ i18n.format('footer.copyright', { year: year, name: profile.name }) }}</p>
       <p class="footer__built">
-        Designed &amp; built with
+        {{ i18n.t('footer.builtPrefix') }}
         <span class="footer__heart" aria-hidden="true"><app-icon name="heart" [size]="12" /></span>
-        and Angular
+        {{ i18n.t('footer.builtSuffix') }}
       </p>
     </div>
   </div>

@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TIMELINE_ENTRIES } from '../../data/timeline';
 import { RevealDirective } from '../../directives/reveal.directive';
+import { LanguageService } from '../../i18n/language.service';
 import { IconComponent } from '../icon/icon';
 import { SectionHeadingComponent } from '../section-heading/section-heading';
 
@@ -12,5 +13,6 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceComponent {
+  readonly i18n = inject(LanguageService);
   readonly entries = TIMELINE_ENTRIES;
 }

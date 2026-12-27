@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 5482 >>
+<< /Length 5466 >>
 stream
 0.043 0.063 0.125 rg 0 730 595 112 re f
 0.302 0.553 1.000 rg 0 726 198 4 re f
@@ -24,7 +24,7 @@ stream
 0.259 0.851 1.000 rg 397 726 198 4 re f
 BT 1.000 1.000 1.000 rg /F2 26 Tf 0.3 Tc 1 0 0 1 46 800 Tm (HORTMENGHOR) Tj ET
 BT 0.353 0.851 0.961 rg /F2 10.2 Tf 1.6 Tc 1 0 0 1 47 779 Tm (FULL-STACK DEVELOPER) Tj ET
-BT 0.714 0.765 0.882 rg /F1 8.1 Tf 0 Tc 1 0 0 1 47 755 Tm (hello@hortmenghor.dev  |  hortmenghor.dev  |  linkedin.com/in/hortmenghor  |  github.com/hortmenghor) Tj ET
+BT 0.714 0.765 0.882 rg /F1 8.1 Tf 0 Tc 1 0 0 1 47 755 Tm (hortmenghorsimple@gmail.com  |  github.com/hortmenghorsimple-wq  |  t.me/hortmenghor) Tj ET
 BT 0.498 0.565 0.710 rg /F1 7.5 Tf 0 Tc 1 0 0 1 47 742 Tm (Remote - Worldwide  |  Open to internships, junior roles, and freelance projects) Tj ET
 0.302 0.553 1.000 rg 503 770 46 46 re f
 0.420 0.424 1.000 rg 503 770 23 46 re f
@@ -86,5 +86,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5989
+5973
 %%EOF

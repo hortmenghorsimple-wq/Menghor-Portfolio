@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NAV_ITEMS, PROFILE } from '../../data/profile';
+import { LanguageService } from '../../i18n/language.service';
 import { prefersReducedMotion, scrollToSection } from '../../utils/scroll';
 import { IconComponent } from '../icon/icon';
 
@@ -11,6 +12,7 @@ import { IconComponent } from '../icon/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {
+  readonly i18n = inject(LanguageService);
   readonly profile = PROFILE;
   readonly navItems = NAV_ITEMS;
   readonly year = new Date().getFullYear();

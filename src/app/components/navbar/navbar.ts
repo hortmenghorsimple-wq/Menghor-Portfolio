@@ -6,9 +6,13 @@ import {
   HostListener,
   OnDestroy,
   ViewChild,
+  inject,
   signal,
 } from '@angular/core';
 import { NAV_ITEMS, PROFILE } from '../../data/profile';
+import { LanguageService } from '../../i18n/language.service';
+import { MusicService } from '../../services/music.service';
+import { ThemeService } from '../../services/theme.service';
 import { scrollToSection } from '../../utils/scroll';
 import { IconComponent } from '../icon/icon';
 
@@ -25,6 +29,9 @@ import { IconComponent } from '../icon/icon';
 export class NavbarComponent implements AfterViewInit, OnDestroy {
   @ViewChild('navLinks') private navLinksRef?: ElementRef<HTMLElement>;
 
+  readonly theme = inject(ThemeService);
+  readonly i18n = inject(LanguageService);
+  readonly music = inject(MusicService);
   readonly profile = PROFILE;
   readonly navItems = NAV_ITEMS;
 
@@ -40,6 +47,9 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
 
   private readonly sectionIds = NAV_ITEMS.map((item) => item.id);
   private indicatorFrame = 0;
+
+  /** Below this width the floating pill collapses into the hamburger menu. */
+  private readonly menuBreakpoint = 1160;
 
   ngAfterViewInit(): void {
     this.onScroll();
@@ -79,7 +89,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('window:resize')
   onResize(): void {
-    if (window.innerWidth > 920 && this.menuOpen()) {
+    if (window.innerWidth > this.menuBreakpoint && this.menuOpen()) {
       this.setMenu(false);
     }
     this.queueIndicatorUpdate();
