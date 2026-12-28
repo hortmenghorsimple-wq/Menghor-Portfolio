@@ -1,7 +1,7 @@
 import { Injectable, OnDestroy, signal } from '@angular/core';
 
-const TRACK_SRC = 'audio/romantic.mp3';
-const TRACK_VOLUME = 0.62;
+const TRACK_SRC = 'audio/ss jas ery.mp3';
+const TRACK_VOLUME = 0.80;
 
 /**
  * Owns the single looping audio element for the portfolio soundtrack.
